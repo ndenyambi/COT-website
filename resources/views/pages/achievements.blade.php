@@ -12,75 +12,35 @@
                 soluta.</p>
             <hr>
             <!-- Student's achievements -->
-            <div class="row">
-                <!-- Student's name -->
-                <div class="section-title d-lg-none">
-                    <h4>1. gwei michael wawa</h4>
-                </div>
-                <div class="col-lg-6 order-2 order-lg-1 mb-3">
-                    <!-- Student's name -->
-                    <div class="section-title d-none d-lg-block">
-                        <h4>1. gwei michael wawa</h4>
+
+            @if ($achievements->count() > 0)
+                @foreach ($achievements as $id => $item)
+                    <div class="row">
+                        <!-- Student's name -->
+                        <div class="section-title d-lg-none">
+                            <h4>{{ $id + 1 }}. {{ $item->name }}</h4>
+                        </div>
+                        <div class="col-lg-6 order-2 order-lg-1 mb-3">
+                            <!-- Student's name -->
+                            <div class="section-title d-none d-lg-block">
+                                <h4>{{ $id + 1 }}. {{ $item->name }}</h4>
+                            </div>
+                            <p>{{ $item->description }}</p>
+                        </div>
+                        <div class="col-lg-6 order-1 order-lg-2 mb-3">
+                            <img src="/storage/{{ $item->photo }}" alt="{{ $item->name }}" class="img-fluid w-100 h-100">
+                        </div>
                     </div>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis, excepturi. Amet esse, dolor
-                        obcaecati dolores distinctio, eum repudiandae nemo nobis, possimus excepturi animi. Tempore dolor
-                        assumenda iusto veniam excepturi obcaecati.</p>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis, excepturi. Amet esse, dolor
-                        obcaecati dolores distinctio, eum repudiandae nemo nobis, possimus excepturi animi. Tempore dolor
-                        assumenda iusto veniam excepturi obcaecati.</p>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis, excepturi. Amet esse, dolor
-                        obcaecati dolores distinctio, eum repudiandae nemo nobis, possimus excepturi animi. Tempore dolor
-                        assumenda iusto veniam excepturi obcaecati.</p>
+                    <hr>
+                @endforeach
+            @else
+                <div class="alert alert-info text-center">
+                    There are no achievements present at the moment; please check again later.
                 </div>
-                <div class="col-lg-6 order-1 order-lg-2 mb-3">
-                    <img src="/storage/img/michael.jpeg" alt="" class="img-fluid w-100">
-                </div>
-            </div>
-            <hr>
-            <!-- Student's achievements -->
-            <div class="row">
-                <!-- Student's name -->
-                <div class="section-title d-lg-none">
-                    <h4>2. gwei michael wawa</h4>
-                </div>
-                <div class="col-lg-6 order-2 order-lg-1 mb-3">
-                    <!-- Student's name -->
-                    <div class="section-title d-none d-lg-block">
-                        <h4>2. gwei michael wawa</h4>
-                    </div>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis, excepturi. Amet esse, dolor
-                        obcaecati dolores distinctio, eum repudiandae nemo nobis, possimus excepturi animi. Tempore dolor
-                        assumenda iusto veniam excepturi obcaecati.</p>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis, excepturi. Amet esse, dolor
-                        obcaecati dolores distinctio, eum repudiandae nemo nobis, possimus excepturi animi. Tempore dolor
-                        assumenda iusto veniam excepturi obcaecati.</p>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis, excepturi. Amet esse, dolor
-                        obcaecati dolores distinctio, eum repudiandae nemo nobis, possimus excepturi animi. Tempore dolor
-                        assumenda iusto veniam excepturi obcaecati.</p>
-                </div>
-                <div class="col-lg-6 order-1 order-lg-2 mb-3">
-                    <img src="/storage/img/michael.jpeg" alt="" class="img-fluid w-100">
-                </div>
-            </div>
-            <hr>
+            @endif
+
             <!-- Pagination -->
-            <nav aria-label="Staffs pagination">
-                <ul class="pagination justify-content-center">
-                    <li class="page-item">
-                        <a class="page-link" href="#" aria-label="Previous">
-                            <span aria-hidden="true">&laquo;</span>
-                        </a>
-                    </li>
-                    <li class="page-item"><a class="page-link" href="#">1</a></li>
-                    <li class="page-item active"><a class="page-link" href="#">2</a></li>
-                    <li class="page-item"><a class="page-link" href="#">3</a></li>
-                    <li class="page-item">
-                        <a class="page-link" href="#" aria-label="Next">
-                            <span aria-hidden="true">&raquo;</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
+            {{ $achievements->links() }}
             <!-- End of pagination -->
         </div>
     </section>

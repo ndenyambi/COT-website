@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\HelperController as Help;
 use App\Mail\Contact;
+use App\Models\Achievement;
 use App\Models\Exco;
 use App\Models\Faq;
 use App\Models\News;
+use App\Models\Requirement;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -96,13 +98,19 @@ class MainController extends Controller
         $comments = $news->comments()->latest()->paginate(10);
         return view('pages.single-news', compact('latest_news', 'news', 'liked', 'comments'));
     }
-    public function requirements()
+    public function requirements($department)
     {
-        return view('pages.requirements');
+        $departments = ['computer', 'electrical', 'mechanical'];
+        abort_if(!in_array($department, $departments), 404);
+        $calendar = Requirement::where('ub_calendar', '!=', null)
+            ->latest()->first()->ub_calendar;
+        $requirements = Requirement::where('department', $department)->get();
+        return view('pages.requirements', compact('calendar', 'requirements', 'departments', 'department'));
     }
     public function achievements()
     {
-        return view('pages.achievements');
+        $achievements = Achievement::latest()->paginate(5);
+        return view('pages.achievements', compact('achievements'));
     }
     public function staffs()
     {

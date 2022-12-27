@@ -43,3 +43,7 @@ $('#contact-btn').click(() => {
         </div>`
     );
 });
+
+function changeDept() {
+    $('#changeDeptForm').submit();
+}

@@ -10,11 +10,8 @@
             </div>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas vitae officiis, vel amet rem porro repellat
                 expedita quasi minima quidem laudantium a architecto eaque voluptates veritatis quae sunt! Quaerat, in.</p>
-            <!-- <a href="/storage/img/about.jpeg" target="_blank">
-                        <img src="/storage/img/about.jpeg" alt="" class="img-fluid w-100">
-                    </a> -->
             <div class="my-3 text-center">
-                <a href="/storage/img/about.jpeg" class="btn btn-cot" download>
+                <a href="/storage/{{ $calendar }}" class="btn btn-cot" download="UB calendar">
                     <i class="fas fa-download"></i>
                     <span class="ms-1">Download Calendar</span>
                 </a>
@@ -29,65 +26,43 @@
                 corporis excepturi?</p>
             <!-- Departmental selector -->
             <div class="text-center mt-4">
-                <select name="academic_year" class="line-select text-capitalize">
-                    <option value="">computer engineering</option>
-                    <option value="">electrical engineering</option>
-                    <option value="">mechanical engineering</option>
-                </select>
+                <form action="{{ route('change-department') }}" id="changeDeptForm" method="post">
+                    @csrf
+                    <select name="department" onchange="changeDept()" class="line-select text-capitalize">
+                        @foreach ($departments as $d)
+                            <option value="{{ $d }}" {{ $d == $department ? 'selected' : '' }}>
+                                {{ $d }} engineering
+                            </option>
+                        @endforeach
+                    </select>
+                </form>
             </div>
             <!-- Timetables based on the selected department -->
-            <!-- Level 200 -->
-            <div class="section-title mt-4">
-                <h4>1. level 200</h4>
-            </div>
-            <a href="/storage/img/about.jpeg" target="_blank">
-                <img src="/storage/img/about.jpeg" alt="" class="img-fluid w-100">
-            </a>
-            <div class="my-3 text-center">
-                <a href="/storage/img/about.jpeg" class="btn btn-cot" download>
-                    <i class="fas fa-download"></i>
-                    <span class="ms-1">Download Timetable</span>
-                </a>
-            </div>
-            <!-- Level 300 -->
-            <div class="section-title mt-4">
-                <h4>2. level 300</h4>
-            </div>
-            <a href="/storage/img/about.jpeg" target="_blank">
-                <img src="/storage/img/about.jpeg" alt="" class="img-fluid w-100">
-            </a>
-            <div class="my-3 text-center">
-                <a href="/storage/img/about.jpeg" class="btn btn-cot" download>
-                    <i class="fas fa-download"></i>
-                    <span class="ms-1">Download Timetable</span>
-                </a>
-            </div>
-            <!-- Level 400 -->
-            <div class="section-title mt-4">
-                <h4>3. level 400</h4>
-            </div>
-            <a href="/storage/img/about.jpeg" target="_blank">
-                <img src="/storage/img/about.jpeg" alt="" class="img-fluid w-100">
-            </a>
-            <div class="my-3 text-center">
-                <a href="/storage/img/about.jpeg" class="btn btn-cot" download>
-                    <i class="fas fa-download"></i>
-                    <span class="ms-1">Download Timetable</span>
-                </a>
-            </div>
-            <!-- Masters -->
-            <div class="section-title mt-4">
-                <h4>4. Masters</h4>
-            </div>
-            <a href="/storage/img/about.jpeg" target="_blank">
-                <img src="/storage/img/about.jpeg" alt="" class="img-fluid w-100">
-            </a>
-            <div class="my-3 text-center">
-                <a href="/storage/img/about.jpeg" class="btn btn-cot" download>
-                    <i class="fas fa-download"></i>
-                    <span class="ms-1">Download Timetable</span>
-                </a>
-            </div>
+
+            @if ($requirements->count() > 0)
+                @foreach ($requirements as $id => $item)
+                    <!-- {{ $item->class }} -->
+                    <div class="section-title mt-4">
+                        <h4>{{ $id + 1 }}. {{ $item->class }}</h4>
+                    </div>
+                    <a href="/storage/{{ $item->photo }}" target="_blank">
+                        <img src="/storage/{{ $item->photo }}"
+                            alt="{{ config('app.name') }} {{ $item->class }} timetable" class="img-fluid w-100">
+                    </a>
+                    <div class="my-3 text-center">
+                        <a href="/storage/{{ $item->photo }}" class="btn btn-cot"
+                            download="{{ $item->class }} timetable">
+                            <i class="fas fa-download"></i>
+                            <span class="ms-1">Download Timetable</span>
+                        </a>
+                    </div>
+                @endforeach
+            @else
+                <div class="alert alert-info text-center mt-4">
+                    The requirements of this department are still to be published;
+                    please check again later.
+                </div>
+            @endif
         </div>
     </section>
 @endsection

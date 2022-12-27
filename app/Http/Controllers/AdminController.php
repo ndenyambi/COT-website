@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Achievement;
 use App\Models\Exco;
 use App\Models\News;
+use App\Models\Requirement;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 
@@ -65,5 +67,48 @@ class AdminController extends Controller
         News::create($data);
 
         return response("News created!", 201);
+    }
+
+    public function createAchievement(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string',
+            'description' => 'required|string',
+            'photo' => 'required|image',
+        ]);
+
+        $data['photo'] = $request->file('photo')->store('achievements', 'public');
+
+        Achievement::create($data);
+
+        return response("Achievement created!", 201);
+    }
+
+    public function uploadUBCalendar(Request $request)
+    {
+        $data = $request->validate([
+            'ub_calendar' => 'required|file|mimetypes:application/pdf',
+        ]);
+
+        $data['ub_calendar'] = $request->file('ub_calendar')->store('requirements', 'public');
+
+        Requirement::create($data);
+
+        return response("UB calendar created!", 201);
+    }
+
+    public function uploadRequirement(Request $request)
+    {
+        $data = $request->validate([
+            'class' => 'required|string',
+            'department' => 'required|string',
+            'photo' => 'required|image',
+        ]);
+
+        $data['photo'] = $request->file('photo')->store("requirements/$request->department", 'public');
+
+        Requirement::create($data);
+
+        return response("Requirement created!", 201);
     }
 }

@@ -27,7 +27,7 @@ Route::controller(MainController::class)
         Route::get('/excos/{academic_year}/{type}', 'excos')->name('excos');
         Route::get('news', 'news')->name('news');
         Route::get('news/{title}', 'singleNews')->name('single-news');
-        Route::get('requirements', 'requirements')->name('requirements');
+        Route::get('/{department}/requirements', 'requirements')->name('requirements');
         Route::get('achievements', 'achievements')->name('achievements');
         Route::get('staffs', 'staffs')->name('staffs');
         Route::get('staffs/{name}', 'staff')->name('staff');
@@ -37,6 +37,7 @@ Route::controller(HelperController::class)
     ->prefix('helper')
     ->group(function () {
         Route::post('change-year', 'changeYear')->name('change-year');
+        Route::post('change-department', 'changeDepartment')->name('change-department');
         Route::get('login', 'login');
         Route::get('like/{id}', 'like')->middleware('auth');
         Route::put('comment/{id}', 'comment')->middleware('auth');

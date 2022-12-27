@@ -115,7 +115,8 @@
                                                 href="{{ route('excos', ['academic_year' => session('academic_year'), 'type' => 'cotechsa']) }}">excos</a>
                                         </li>
                                         <li><a class="dropdown-item {{ request()->routeIs('requirements') ? 'active' : '' }}"
-                                                href="{{ route('requirements') }}">requirements</a></li>
+                                                href="{{ route('requirements', ['department' => 'computer']) }}">requirements</a>
+                                        </li>
                                         <li><a class="dropdown-item {{ request()->routeIs('achievements') ? 'active' : '' }}"
                                                 href="{{ route('achievements') }}">achievements</a></li>
                                     </ul>
@@ -204,7 +205,7 @@
                                         <div><i class="fas fa-greater-than"></i></div>
                                         <span>excos</span>
                                     </a>
-                                    <a href="{{ route('requirements') }}">
+                                    <a href="{{ route('requirements', ['department' => 'computer']) }}">
                                         <div><i class="fas fa-greater-than"></i></div>
                                         <span>requirements</span>
                                     </a>
@@ -284,26 +285,30 @@
                     <div class="col-sm-6 col-lg-3 mb-3">
                         <h4>latest posts</h4>
                         <div class="posts">
-                            <div href="single-news.html" class="post">
-                                <h5><a href="single-news.html">charter and outline</a></h5>
-                                <div class="post-date">
-                                    <i class="fas fa-calendar-check"></i>
-                                    <span>july 10, 2022</span>
+                            @foreach ($footer_news as $item)
+                                <div href="{{ route('single-news', ['title' => str_replace(' ', '-', $item->title)]) }}"
+                                    class="post">
+                                    <h5>
+                                        <a
+                                            href="{{ route('single-news', ['title' => str_replace(' ', '-', $item->title)]) }}">
+                                            {{ $item->title }}
+                                        </a>
+                                    </h5>
+                                    <div class="post-date">
+                                        <i class="fas fa-calendar-check"></i>
+                                        <span>{{ $item->created_at->format('M d, Y') }}</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div href="single-news.html" class="post">
-                                <h5><a href="single-news.html">COT entrance exam</a></h5>
-                                <div class="post-date">
-                                    <i class="fas fa-calendar-check"></i>
-                                    <span>sept 09, 2023</span>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
                 <hr>
                 <div class="copyright pb-2 pt-1 d-lg-flex justify-content-lg-between">
-                    <p>Copyright 2022 College of Technology. All Rights Reserved.</p>
+                    <p>
+                        Copyright {{ \Carbon\Carbon::now()->format('Y') }}
+                        {{ config('app.name') }} Buea. All Rights Reserved.
+                    </p>
                     <div class="social-media">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
                         <a href="#"><i class="fab fa-twitter"></i></a>

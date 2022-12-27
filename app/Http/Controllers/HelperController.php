@@ -76,6 +76,13 @@ class HelperController extends Controller
         ], 201);
     }
 
+    public function changeDepartment(Request $request)
+    {
+        return redirect()->route('requirements', [
+            'department' => $request->department,
+        ]);
+    }
+
     // The following below may be deleted
 
     public function register(Request $request)
