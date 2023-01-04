@@ -5,10 +5,12 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\HelperController as Help;
 use App\Mail\Contact;
 use App\Models\Achievement;
+use App\Models\Department;
 use App\Models\Exco;
 use App\Models\Faq;
 use App\Models\News;
 use App\Models\Requirement;
+use App\Models\Staff;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -18,8 +20,18 @@ class MainController extends Controller
     public function index()
     {
         $faqs = Faq::limit(5)->get();
+        $staffs = Staff::limit(4)->get();
         $testimonials = Testimonial::all();
-        return view('pages.index', compact('faqs', 'testimonials'));
+        $dept_data = [
+            'computer' => 'software',
+            'electrical' => 'telecommunication',
+            'mechanical' => 'mechatronics',
+        ];
+
+        $cont_data = ['hnd', 'twcet', 'cisco'];
+        return view('pages.index', compact(
+            'faqs', 'testimonials', 'staffs', 'dept_data', 'cont_data'
+        ));
     }
     public function about()
     {
@@ -46,17 +58,44 @@ class MainController extends Controller
     {
         return view('pages.apply');
     }
-    public function undergraduate($dept, $option)
+    public function departmentalPrograms($type, $dept, $option)
     {
-        return view('pages.department');
+        $type = strtolower($type);
+        $dept = strtolower($dept);
+        $opt = strtolower($option);
+        $depts = ['computer', 'electrical', 'mechanical'];
+        $types = ['undergraduate', 'postgraduate'];
+
+        abort_if(!in_array($dept, $depts), 404);
+        abort_if(!in_array($type, $types), 404);
+
+        // All info
+        $department = Department::where('name', $dept)->where('type', $type)->first();
+        abort_if(!$department, 404);
+        $options = $department->options()->pluck('name')->toArray();
+        abort_if(!in_array($option, $options), 404);
+        $option = $department->options()->where('name', $opt)->first();
+        // Select courses offered here.
+        $courses = $option->courses()->get();
+
+        // JSON decode some attributes of the department and option
+        $department->entry_requirements = json_decode($department->entry_requirements);
+        $department->graduation_requirements = json_decode($department->graduation_requirements);
+
+        $option->objectives = json_decode($option->objectives);
+        $option->skills = json_decode($option->skills);
+        $option->opportunities = json_decode($option->opportunities);
+
+        return view('pages.department', compact(
+            'department', 'options', 'option', 'courses', 'type',
+        ));
     }
-    public function postgraduate()
+    public function continuousTraining($option)
     {
-        return view('pages.department');
-    }
-    public function continuousTraining()
-    {
-        return view('pages.department');
+        $option = strtolower($option);
+        $options = ['hnd', 'twcet', 'cisco'];
+        abort_if(!in_array($option, $options), 404);
+        return view('pages.continuous', compact('option'));
     }
     public function excos($academic_year, $type)
     {
@@ -69,7 +108,7 @@ class MainController extends Controller
     }
     public function news(Request $request)
     {
-        $latest_news = News::latest()->limit(10)->pluck('title');
+        $latest_news = News::latest()->limit(10)->get();
 
         if (!$request->query->has('search')) {
             $news = News::latest()->paginate(5);
@@ -90,20 +129,25 @@ class MainController extends Controller
     }
     public function singleNews($title)
     {
+        $title = str_replace('-', ' ', $title);
         $query = News::where('title', $title);
         abort_if(!$query->exists(), 404);
         $news = $query->first();
-        $latest_news = News::latest()->limit(10)->pluck('title');
+        $latest_news = News::latest()->limit(10)->get();
         $liked = Help::isLiked($news); // Checking if post has been liked by the auth user.
         $comments = $news->comments()->latest()->paginate(10);
         return view('pages.single-news', compact('latest_news', 'news', 'liked', 'comments'));
     }
     public function requirements($department)
     {
+        $department = strtolower($department);
         $departments = ['computer', 'electrical', 'mechanical'];
         abort_if(!in_array($department, $departments), 404);
         $calendar = Requirement::where('ub_calendar', '!=', null)
-            ->latest()->first()->ub_calendar;
+            ->latest()->first();
+        if ($calendar) {
+            $calendar = $calendar->ub_calendar;
+        }
         $requirements = Requirement::where('department', $department)->get();
         return view('pages.requirements', compact('calendar', 'requirements', 'departments', 'department'));
     }
@@ -114,10 +158,33 @@ class MainController extends Controller
     }
     public function staffs()
     {
-        return view('pages.staffs');
+        $staffs = Staff::paginate(8, [
+            'name', 'photo', 'photo', 'twitter',
+            'instagram', 'linkedin', 'facebook',
+        ]);
+
+        return view('pages.staffs', compact('staffs'));
     }
     public function staff($name)
     {
-        return view('pages.staff');
+        $name = str_replace('-', ' ', $name);
+        $query = Staff::where('name', $name);
+        abort_if(!$query->exists(), 404);
+
+        $staff = $query->first();
+
+        // Decoding required fields.
+        $staff->skills = json_decode($staff->skills, true);
+        $staff->degrees = json_decode($staff->degrees);
+        $staff->courses = json_decode($staff->courses) ?? [];
+        $staff->books_publications = json_decode($staff->books_publications, true) ?? [];
+        $staff->conferences_submits = json_decode($staff->conferences_submits) ?? [];
+        $staff->certifications_trainings = json_decode($staff->certifications_trainings) ?? [];
+        $staff->distinctions = json_decode($staff->distinctions) ?? [];
+
+        // Used to determine column width of the quick contact and degrees acquired sections.
+        $col_size = count($staff->courses) > 0 ? 4 : 6;
+
+        return view('pages.staff', compact('staff', 'col_size'));
     }
 }

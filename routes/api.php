@@ -27,6 +27,8 @@ Route::controller(AdminController::class)->group(function () {
     Route::post('achievement/create', 'createAchievement');
     Route::post('requirement/ub-calendar', 'uploadUBCalendar');
     Route::post('requirement/create', 'uploadRequirement');
+    Route::post('department/create', 'createDepartment');
+    Route::post('option/create/{dept_id}', 'createOption');
 });
 
 Route::controller(HelperController::class)->group(function () {

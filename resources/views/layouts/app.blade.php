@@ -2,16 +2,22 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ config('app.name') }}</title>
+    @include('components.meta')
     <link rel="stylesheet" href="/css/bootstrap.css">
     <link rel="stylesheet" href="/css/style.css">
-    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    @include('components.favicons')
 </head>
 
 <body>
+    <?php
+    $dept_data = [
+        'computer' => 'software',
+        'electrical' => 'telecommunication',
+        'mechanical' => 'mechatronics',
+    ];
+    
+    $cont_data = ['hnd', 'twcet', 'cisco'];
+    ?>
     <!-- Alerts -->
     @include('components.alerts')
     <!-- Navbar -->
@@ -24,7 +30,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="d-flex justify-content-center align-items-center">
                                 <!-- Change h-icon-2 to h-icon to see the rounded circle -->
-                                <a href="mailTo: cotec@ubuea.cm" class="h-email align-items-center">
+                                <a href="mailTo: {{ env('EMAIL') }}" class="h-email align-items-center">
                                     <div class="h-icon-2"><i class="fas fa-envelope"></i></div>
                                     <div class="ms-2">{{ env('EMAIL') }}</div>
                                 </a>
@@ -70,9 +76,16 @@
                                         undergraduate
                                     </a>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="tech.html">computer engineering</a></li>
-                                        <li><a class="dropdown-item" href="tech.html">electrical engineering</a></li>
-                                        <li><a class="dropdown-item" href="tech.html">mechanical engineering</a></li>
+                                        @foreach ($dept_data as $key => $value)
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('departmental-programs', [
+                                                        'dept' => $key,
+                                                        'option' => $value,
+                                                        'type' => 'undergraduate',
+                                                    ]) }}">
+                                                    {{ $key }} engineering
+                                                </a></li>
+                                        @endforeach
                                     </ul>
                                 </li>
                                 <li class="nav-item dropdown d-lg-none">
@@ -81,9 +94,16 @@
                                         postgraduate
                                     </a>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="tech.html">computer engineering</a></li>
-                                        <li><a class="dropdown-item" href="tech.html">electrical engineering</a></li>
-                                        <li><a class="dropdown-item" href="tech.html">mechanical engineering</a></li>
+                                        @foreach ($dept_data as $key => $value)
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('departmental-programs', [
+                                                        'dept' => $key,
+                                                        'option' => $value,
+                                                        'type' => 'postgraduate',
+                                                    ]) }}">
+                                                    {{ $key }} engineering
+                                                </a></li>
+                                        @endforeach
                                     </ul>
                                 </li>
                                 <li class="nav-item dropdown d-lg-none">
@@ -92,9 +112,13 @@
                                         continuous training
                                     </a>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="tech.html">HND</a></li>
-                                        <li><a class="dropdown-item" href="tech.html">TWCET</a></li>
-                                        <li><a class="dropdown-item" href="tech.html">CISCO</a></li>
+                                        @foreach ($cont_data as $item)
+                                            <li class="text-uppercase"><a class="dropdown-item"
+                                                    href="{{ route('continuous-training', ['option' => $item]) }}">
+                                                    {{ $item }}
+                                                </a>
+                                            </li>
+                                        @endforeach
                                     </ul>
                                 </li>
                                 <li class="nav-item">
@@ -112,7 +136,7 @@
                                     </a>
                                     <ul class="dropdown-menu main-dropdown">
                                         <li><a class="dropdown-item {{ request()->routeIs('excos') ? 'active' : '' }}"
-                                                href="{{ route('excos', ['academic_year' => session('academic_year'), 'type' => 'cotechsa']) }}">excos</a>
+                                                href="{{ route('excos', ['academic_year' => session('academic_year', '2019_2020'), 'type' => 'cotechsa']) }}">excos</a>
                                         </li>
                                         <li><a class="dropdown-item {{ request()->routeIs('requirements') ? 'active' : '' }}"
                                                 href="{{ route('requirements', ['department' => 'computer']) }}">requirements</a>
@@ -146,54 +170,46 @@
                             <div class="col-lg-3">
                                 <h4>undergraduate</h4>
                                 <div class="drop-options">
-                                    <a href="tech.html">
-                                        <div><i class="fas fa-greater-than"></i></div>
-                                        <span>computer engineering</span>
-                                    </a>
-                                    <a href="tech.html">
-                                        <div><i class="fas fa-greater-than"></i></div>
-                                        <span>electrical engineering</span>
-                                    </a>
-                                    <a href="tech.html">
-                                        <div><i class="fas fa-greater-than"></i></div>
-                                        <span>mechanical engineering</span>
-                                    </a>
+                                    @foreach ($dept_data as $key => $value)
+                                        <a
+                                            href="{{ route('departmental-programs', [
+                                                'dept' => $key,
+                                                'option' => $value,
+                                                'type' => 'undergraduate',
+                                            ]) }}">
+                                            <div><i class="fas fa-greater-than"></i></div>
+                                            <span>{{ $key }} engineering</span>
+                                        </a>
+                                    @endforeach
                                 </div>
                             </div>
                             <!-- Post graduate -->
                             <div class="col-lg-3">
                                 <h4>postgraduate</h4>
                                 <div class="drop-options">
-                                    <a href="tech.html">
-                                        <div><i class="fas fa-greater-than"></i></div>
-                                        <span>computer engineering</span>
-                                    </a>
-                                    <a href="tech.html">
-                                        <div><i class="fas fa-greater-than"></i></div>
-                                        <span>electrical engineering</span>
-                                    </a>
-                                    <a href="tech.html">
-                                        <div><i class="fas fa-greater-than"></i></div>
-                                        <span>mechanical engineering</span>
-                                    </a>
+                                    @foreach ($dept_data as $key => $value)
+                                        <a
+                                            href="{{ route('departmental-programs', [
+                                                'dept' => $key,
+                                                'option' => $value,
+                                                'type' => 'postgraduate',
+                                            ]) }}">
+                                            <div><i class="fas fa-greater-than"></i></div>
+                                            <span>{{ $key }} engineering</span>
+                                        </a>
+                                    @endforeach
                                 </div>
                             </div>
                             <!-- Continuous Training -->
                             <div class="col-lg-3">
                                 <h4>continuous training</h4>
                                 <div class="drop-options">
-                                    <a href="tech.html">
-                                        <div><i class="fas fa-greater-than"></i></div>
-                                        <span>HND</span>
-                                    </a>
-                                    <a href="tech.html">
-                                        <div><i class="fas fa-greater-than"></i></div>
-                                        <span>TWCET</span>
-                                    </a>
-                                    <a href="tech.html">
-                                        <div><i class="fas fa-greater-than"></i></div>
-                                        <span>CISCO</span>
-                                    </a>
+                                    @foreach ($cont_data as $item)
+                                        <a href="{{ route('continuous-training', ['option' => $item]) }}">
+                                            <div><i class="fas fa-greater-than"></i></div>
+                                            <span class="text-uppercase">{{ $item }}</span>
+                                        </a>
+                                    @endforeach
                                 </div>
                             </div>
                             <!-- Students -->
@@ -201,7 +217,7 @@
                                 <h4>Students</h4>
                                 <div class="drop-options">
                                     <a
-                                        href="{{ route('excos', ['academic_year' => session('academic_year'), 'type' => 'cotechsa']) }}">
+                                        href="{{ route('excos', ['academic_year' => session('academic_year', '2019_2020'), 'type' => 'cotechsa']) }}">
                                         <div><i class="fas fa-greater-than"></i></div>
                                         <span>excos</span>
                                     </a>
@@ -253,7 +269,7 @@
                             </div>
                             <div class="info-el">
                                 <div><i class="fas fa-envelope"></i></div>
-                                <span>cotec@ubuea.cm</span>
+                                <span>{{ env('EMAIL') }}</span>
                             </div>
                             <div class="info-el">
                                 <div><i class="fab fa-whatsapp"></i></div>
@@ -264,21 +280,19 @@
                     <div class="col-sm-6 col-lg-3 mb-3">
                         <h4>options</h4>
                         <div class="options">
+                            @foreach ($dept_data as $key => $value)
+                                <div>
+                                    <div class="square-dot"><i class="fas fa-square"></i></div>
+                                    <a
+                                        href="{{ route('departmental-programs', ['dept' => $key, 'option' => $value, 'type' => 'undergraduate']) }}">
+                                        {{ $key }} engineering
+                                    </a>
+                                </div>
+                            @endforeach
                             <div>
                                 <div class="square-dot"><i class="fas fa-square"></i></div>
-                                <a href="tech.html">computer engineering</a>
-                            </div>
-                            <div>
-                                <div class="square-dot"><i class="fas fa-square"></i></div>
-                                <a href="tech.html">electrical engineering</a>
-                            </div>
-                            <div>
-                                <div class="square-dot"><i class="fas fa-square"></i></div>
-                                <a href="tech.html">mechanical engineering</a>
-                            </div>
-                            <div>
-                                <div class="square-dot"><i class="fas fa-square"></i></div>
-                                <a href="tech.html">continuous training</a>
+                                <a href="{{ route('continuous-training', ['option' => 'hnd']) }}">continuous
+                                    training</a>
                             </div>
                         </div>
                     </div>

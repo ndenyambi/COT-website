@@ -36,7 +36,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="card-body">
+                        <div class="card-body news-body">
                             {!! $news->body !!}
                         </div>
                     </div>

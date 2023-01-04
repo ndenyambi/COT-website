@@ -43,7 +43,7 @@
                     <p class="slogan mt-2">train locally, qualify globally</p>
                 </div>
                 <div class="col-lg-6 order-1 order-lg-2 mb-3">
-                    <img src="/storage/img/hero-1.jpeg" alt="" class="img-fluid w-100 h-100">
+                    <img src="/storage/img/hero-1.jpg" alt="" class="img-fluid w-100 h-100">
                 </div>
             </div>
             <!-- Mission -->

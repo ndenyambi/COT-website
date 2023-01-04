@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HelperController;
 use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Route;
@@ -15,22 +16,52 @@ use Illuminate\Support\Facades\Route;
 |
  */
 
+Route::domain('admin.' . config('app.url'))->group(function () {
+    Route::controller(AdminController::class)->group(function () {
+        Route::get('/', 'index')->name('admin-index');
+        Route::match(['GET', 'POST'], '/staff/create', 'createStaff')->name('admin-staff-create');
+        Route::get('/staffs', 'staffs')->name('admin-staffs');
+        Route::delete('/staffs/{id}', 'deleteStaff')->name('admin-staff-delete');
+        Route::get('/testimonials', 'testimonials')->name('admin-testimonials');
+        Route::delete('/testimonials/{id}', 'deleteTestimonial')->name('admin-testimonial-delete');
+        Route::match(['GET', 'POST'], '/testimonial/create', 'createTestimonial')->name('admin-testimonial-create');
+        Route::get('/excos', 'excos')->name('admin-excos');
+        Route::delete('/excos/{id}', 'deleteExco')->name('admin-exco-delete');
+        Route::match(['GET', 'POST'], '/exco/create', 'createExco')->name('admin-exco-create');
+        Route::get('/news', 'news')->name('admin-news');
+        Route::delete('/news/{id}', 'deleteNews')->name('admin-news-delete');
+        Route::match(['GET', 'POST'], '/news/create', 'createNews')->name('admin-news-create');
+        Route::get('/achievements', 'achievements')->name('admin-achievements');
+        Route::delete('/achievements/{id}', 'deleteAchievement')->name('admin-achievement-delete');
+        Route::match(['GET', 'POST'], '/achievement/create', 'createAchievement')->name('admin-achievement-create');
+        Route::get('/requirements', 'requirements')->name('admin-requirements');
+        Route::delete('/requirements/{id}', 'deleteRequirement')->name('admin-requirement-delete');
+        Route::delete('/calendar/{id}', 'deleteCalendar')->name('admin-calendar-delete');
+        Route::match(['GET', 'POST'], '/requirement/create', 'uploadRequirement')->name('admin-requirement-create');
+    });
+
+    Route::controller(HelperController::class)->group(function () {
+        Route::post('/add-skill', 'addSkill');
+        Route::post('/add-book-publication', 'addBookOrPublication');
+        Route::post('/upload/image', 'uploadImage')->name('image-upload');
+    });
+});
+
 Route::controller(MainController::class)
     ->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::get('about', 'about')->name('about');
-        Route::match(['GET', 'POST'], 'contact', 'contact')->name('contact');
-        Route::get('how-to-register', 'apply')->name('apply');
-        Route::get('undergraduate/{dept}/{option}', 'undergraduate')->name('undergraduate');
-        Route::get('postgraduate/{dept}/{option}', 'postgraduate')->name('postgraduate');
-        Route::get('continuous-training/{option}', 'continuousTraining')->name('continuous-training');
         Route::get('/excos/{academic_year}/{type}', 'excos')->name('excos');
-        Route::get('news', 'news')->name('news');
-        Route::get('news/{title}', 'singleNews')->name('single-news');
+        Route::get('/news/{title}', 'singleNews')->name('single-news');
+        Route::get('/', 'index')->name('index');
+        Route::get('/about', 'about')->name('about');
+        Route::match(['GET', 'POST'], '/contact', 'contact')->name('contact');
+        Route::get('/how-to-register', 'apply')->name('apply');
+        Route::get('/{type}/{dept}/{option}', 'departmentalPrograms')->name('departmental-programs');
+        Route::get('/continuous-training/{option}', 'continuousTraining')->name('continuous-training');
+        Route::get('/news', 'news')->name('news');
         Route::get('/{department}/requirements', 'requirements')->name('requirements');
-        Route::get('achievements', 'achievements')->name('achievements');
-        Route::get('staffs', 'staffs')->name('staffs');
-        Route::get('staffs/{name}', 'staff')->name('staff');
+        Route::get('/achievements', 'achievements')->name('achievements');
+        Route::get('/staffs', 'staffs')->name('staffs');
+        Route::get('/staffs/{name}', 'staff')->name('staff');
     });
 
 Route::controller(HelperController::class)

@@ -17,10 +17,13 @@
          </div>
          <div class="list-group list-group-flush">
              @foreach ($latest_news as $ln)
-                 <a href="{{ route('single-news', ['title' => str_replace(' ', '-', $ln)]) }}"
-                     class="list-group-item list-group-item-action text-capitalize d-flex align-items-center">
-                     <span class="g-icon"><i class="fas fa-greater-than"></i></span>
-                     <span class="ms-1">{{ $ln }}</span>
+                 <a href="{{ route('single-news', ['title' => str_replace(' ', '-', $ln->title)]) }}"
+                     class="list-group-item list-group-item-action text-capitalize d-flex sidebar-item align-items-start">
+                     <img src="/storage/{{ $ln->photo }}" alt="" class="img-fluid">
+                     <div class="ms-2">
+                         <div class="title">{{ $ln->title }}</div>
+                         <div class="mins-ago">{{ $ln->created_at->diffForHumans() }}</div>
+                     </div>
                  </a>
              @endforeach
          </div>

@@ -83,6 +83,32 @@ class HelperController extends Controller
         ]);
     }
 
+    public function addSkill(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string',
+            'percentage' => 'required|integer',
+        ]);
+
+        $data = [$request->title => $request->percentage];
+
+        $request->session()->push('skills', $data);
+        return response(201, 201);
+    }
+
+    public function addBookOrPublication(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string',
+            'link' => 'required|url',
+        ]);
+
+        $data = [$request->title => $request->link];
+
+        $request->session()->push('books_publications', $data);
+        return response(201, 201);
+    }
+
     // The following below may be deleted
 
     public function register(Request $request)
@@ -120,5 +146,36 @@ class HelperController extends Controller
         }
 
         return response("Invalid name or password.", 403);
+    }
+
+    public static function excoPosts()
+    {
+        $posts = [
+            'president',
+            'vice president',
+            'secretary general',
+            'vice secretary general',
+            'financial secretary',
+            'treasurer',
+            'academic affairs officer',
+            'public relation officer',
+            'auditor 1',
+            'auditor 2',
+            'sports coordinator 1',
+            'sports coordinator 2',
+            'welfare officer',
+            'general organizer',
+        ];
+
+        return $posts;
+    }
+
+    public function uploadImage(Request $request)
+    {
+        $request->validate(['image' => 'required|image']);
+
+        $imagePath = $request->file('image')->store('news', 'public');
+
+        return response(['url' => "/storage/$imagePath"]);
     }
 }

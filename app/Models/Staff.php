@@ -11,7 +11,9 @@ class Staff extends Model
 
     protected $fillable = [
         'name',
+        'photo',
         'post',
+        'instagram',
         'description',
         'skills',
         'email',

@@ -10,57 +10,26 @@
             <button type="button" data-bs-target="#hero" data-bs-slide-to="2" aria-label="Slide 3"></button>
         </div>
         <div class="carousel-inner">
-            <div class="carousel-item active" data-bs-interval="5000">
-                <img src="/storage/img/hero-1.jpeg" class="d-block w-100" alt="{{ config('app.name') }}">
-                <div class="carousel-caption">
-                    <div class="row">
-                        <div class="col-lg-9 order-2 order-lg-1">
-                            <h5>college of technology,
-                                <br> university of buea
-                            </h5>
-                            <p>Train locally, qualify globally</p>
-                            <a href="{{ route('about') }}" class="btn btn-lg btn-cot px-5 text-capitalize">about us</a>
-                        </div>
-                        <div class="col-lg-3 order-1 order-lg-2">
-                            <img src="/storage/img/cot.png" alt="{{ config('app.name') }}" class="img-fluid">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="carousel-item" data-bs-interval="5000">
-                <img src="/storage/img/hero-2.png" class="d-block w-100" alt="{{ config('app.name') }}">
-                <div class="carousel-caption">
-                    <div class="row">
-                        <div class="col-lg-9 order-2 order-lg-1">
-                            <h5>college of technology,
-                                <br> university of buea
-                            </h5>
-                            <p>Train locally, qualify globally</p>
-                            <a href="{{ route('about') }}" class="btn btn-lg btn-cot px-5 text-capitalize">about us</a>
-                        </div>
-                        <div class="col-lg-3 order-1 order-lg-2">
-                            <img src="/storage/img/cot.png" alt="{{ config('app.name') }}" class="img-fluid">
+            @foreach ([1, 2, 3] as $n)
+                <div class="carousel-item {{ $n == 1 ? 'active' : '' }}" data-bs-interval="5000">
+                    <img src="/storage/img/hero-{{ $n }}.jpg" class="d-block w-100"
+                        alt="{{ config('app.name') }}">
+                    <div class="carousel-caption">
+                        <div class="row">
+                            <div class="col-lg-9 order-2 order-lg-1">
+                                <h5>college of technology,
+                                    <br> university of buea
+                                </h5>
+                                <p>Train locally, qualify globally</p>
+                                <a href="{{ route('about') }}" class="btn btn-lg btn-cot px-5 text-capitalize">about us</a>
+                            </div>
+                            <div class="col-lg-3 order-1 order-lg-2">
+                                <img src="/storage/img/cot.png" alt="{{ config('app.name') }}" class="img-fluid">
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="carousel-item" data-bs-interval="5000">
-                <img src="/storage/img/hero-3.jpg" class="d-block w-100" alt="{{ config('app.name') }}">
-                <div class="carousel-caption">
-                    <div class="row">
-                        <div class="col-lg-9 order-2 order-lg-1">
-                            <h5>college of technology,
-                                <br> university of buea
-                            </h5>
-                            <p>Train locally, qualify globally</p>
-                            <a href="{{ route('about') }}" class="btn btn-lg btn-cot px-5 text-capitalize">about us</a>
-                        </div>
-                        <div class="col-lg-3 order-1 order-lg-2">
-                            <img src="/storage/img/cot.png" alt="{{ config('app.name') }}" class="img-fluid">
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @endforeach
         </div>
     </div>
     <!-- End of hero section -->
@@ -73,7 +42,7 @@
                     <h1>About us</h1>
                 </div>
                 <div class="col-lg-6 mb-3">
-                    <img src="/storage/img/hero-1.jpeg" alt="" class="img-fluid w-100 h-100">
+                    <img src="/storage/img/hero-1.jpg" alt="" class="img-fluid w-100 h-100">
                 </div>
                 <div class="col-lg-6 mb-3">
                     <div class="section-title d-none d-lg-block">
@@ -110,13 +79,13 @@
                             <h4>under graduate</h4>
                         </div>
                         <div class="card-body text-capitalize">
-                            <ul class="list-group list-group-flush">
-                                <a href="tech.html" class="list-group-item list-group-item-action">B-Tech (Computer
-                                    Engineering)</a>
-                                <a href="tech.html" class="list-group-item list-group-item-action">B-Tech (Electrical
-                                    Engineering)</a>
-                                <a href="tech.html" class="list-group-item list-group-item-action">B-Tech (Mechanical
-                                    Engineering)</a>
+                            <ul class="list-group list-group-flush text-center">
+                                @foreach ($dept_data as $key => $value)
+                                    <a href="{{ route('departmental-programs', ['dept' => $key, 'option' => $value, 'type' => 'undergraduate']) }}"
+                                        class="list-group-item list-group-item-action">B-Tech
+                                        ({{ $key }} Engineering)
+                                    </a>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
@@ -130,13 +99,13 @@
                             <h4>post graduate</h4>
                         </div>
                         <div class="card-body text-capitalize">
-                            <ul class="list-group list-group-flush">
-                                <a href="tech.html" class="list-group-item list-group-item-action">M-Tech (Computer
-                                    Engineering)</a>
-                                <a href="tech.html" class="list-group-item list-group-item-action">M-Tech (Electrical
-                                    Engineering)</a>
-                                <a href="tech.html" class="list-group-item list-group-item-action">M-Tech (Mechanical
-                                    Engineering)</a>
+                            <ul class="list-group list-group-flush text-center">
+                                @foreach ($dept_data as $key => $value)
+                                    <a href="{{ route('departmental-programs', ['dept' => $key, 'option' => $value, 'type' => 'postgraduate']) }}"
+                                        class="list-group-item list-group-item-action">M-Tech
+                                        ({{ $key }} Engineering)
+                                    </a>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
@@ -150,11 +119,11 @@
                             <h4>continuous training</h4>
                         </div>
                         <div class="card-body text-capitalize">
-                            <ul class="list-group list-group-flush">
-                                <a href="tech.html" class="list-group-item list-group-item-action">higher national
-                                    diploma (HND)</a>
-                                <a href="tech.html" class="list-group-item list-group-item-action">TWCET</a>
-                                <a href="tech.html" class="list-group-item list-group-item-action">CISCO</a>
+                            <ul class="list-group list-group-flush text-center">
+                                @foreach ($cont_data as $item)
+                                    <a href="{{ route('continuous-training', ['option' => $item]) }}"
+                                        class="list-group-item text-uppercase list-group-item-action">{{ $item }}</a>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
@@ -264,66 +233,30 @@
                 <h1>our staffs</h1>
             </div>
             <div class="row">
-                <div class="col-sm-6 col-lg-3 mb-3">
-                    <div class="member">
-                        <img src="/storage/img/director.png" alt="Staff" class="img-fluid">
-                        <div class="info p-2">
-                            <h5><a href="staff.html">Dr. Michael Ekone</a></h5>
-                            <p>Director</p>
-                            <div class="icons d-flex justify-content-around">
-                                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                                <a href="#"><i class="fab fa-twitter"></i></a>
-                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                                <a href="#"><i class="fab fa-instagram"></i></a>
+                @foreach ($staffs as $staff)
+                    <div class="col-sm-6 col-lg-3 mb-3">
+                        <div class="member">
+                            <img src="/storage/{{ $staff->photo }}" alt="{{ $staff->name }}" class="img-fluid">
+                            <div class="info p-2">
+                                <h5>
+                                    <a href="{{ route('staff', ['name' => str_replace(' ', '-', $staff->name)]) }}">
+                                        {{ $staff->name }}
+                                    </a>
+                                </h5>
+                                <p>{{ $staff->post }}</p>
+                                <div class="icons d-flex justify-content-around">
+                                    <a href="{{ $staff->facebook }}" target="_blank"><i
+                                            class="fab fa-facebook-f"></i></a>
+                                    <a href="{{ $staff->twitter }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                                    <a href="{{ $staff->linkedin }}" target="_blank"><i
+                                            class="fab fa-linkedin-in"></i></a>
+                                    <a href="{{ $staff->instagram }}" target="_blank"><i
+                                            class="fab fa-instagram"></i></a>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-sm-6 col-lg-3 mb-3">
-                    <div class="member">
-                        <img src="/storage/img/tchapga.png" alt="Staff" class="img-fluid">
-                        <div class="info p-2">
-                            <h5><a href="staff.html">Dr. Michael Ekone</a></h5>
-                            <p>Director</p>
-                            <div class="icons d-flex justify-content-around">
-                                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                                <a href="#"><i class="fab fa-twitter"></i></a>
-                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                                <a href="#"><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-3 mb-3">
-                    <div class="member">
-                        <img src="/storage/img/tchagna.png" alt="Staff" class="img-fluid">
-                        <div class="info p-2">
-                            <h5><a href="staff.html">Dr. Michael Ekone</a></h5>
-                            <p>Director</p>
-                            <div class="icons d-flex justify-content-around">
-                                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                                <a href="#"><i class="fab fa-twitter"></i></a>
-                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                                <a href="#"><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-3 mb-3">
-                    <div class="member">
-                        <img src="/storage/img/megam.png" alt="Staff" class="img-fluid">
-                        <div class="info p-2">
-                            <h5><a href="staff.html">Dr. Michael Ekone</a></h5>
-                            <p>Director</p>
-                            <div class="icons d-flex justify-content-around">
-                                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                                <a href="#"><i class="fab fa-twitter"></i></a>
-                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                                <a href="#"><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
