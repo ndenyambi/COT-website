@@ -275,3 +275,11 @@ thead {
 .ck-editor__editable_inline {
     min-height: 200px;
 }
+
+.navbar .active {
+    background-color: hsla(0, 0%, 100%, 0.23);
+    padding-left: 1rem;
+    color: var(--primary) !important;
+    border-radius: 5px;
+    color: var(--tertiary);
+}

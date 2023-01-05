@@ -84,4 +84,5 @@ Route::controller(HelperController::class)
         Route::get('login', 'login');
         Route::get('like/{id}', 'like')->middleware('auth');
         Route::put('comment/{id}', 'comment')->middleware('auth');
+        Route::post('logout', 'logout')->name('logout');
     });
