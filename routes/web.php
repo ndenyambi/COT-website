@@ -18,33 +18,45 @@ use Illuminate\Support\Facades\Route;
 
 Route::domain('admin.' . config('app.url'))->group(function () {
     Route::controller(AdminController::class)->group(function () {
-        Route::get('/', 'index')->name('admin-index');
-        Route::match(['GET', 'POST'], '/staff/create', 'createStaff')->name('admin-staff-create');
-        Route::get('/staffs', 'staffs')->name('admin-staffs');
-        Route::delete('/staffs/{id}', 'deleteStaff')->name('admin-staff-delete');
-        Route::get('/testimonials', 'testimonials')->name('admin-testimonials');
-        Route::delete('/testimonials/{id}', 'deleteTestimonial')->name('admin-testimonial-delete');
-        Route::match(['GET', 'POST'], '/testimonial/create', 'createTestimonial')->name('admin-testimonial-create');
-        Route::get('/excos', 'excos')->name('admin-excos');
-        Route::delete('/excos/{id}', 'deleteExco')->name('admin-exco-delete');
-        Route::match(['GET', 'POST'], '/exco/create', 'createExco')->name('admin-exco-create');
-        Route::get('/news', 'news')->name('admin-news');
-        Route::delete('/news/{id}', 'deleteNews')->name('admin-news-delete');
-        Route::match(['GET', 'POST'], '/news/create', 'createNews')->name('admin-news-create');
-        Route::get('/achievements', 'achievements')->name('admin-achievements');
-        Route::delete('/achievements/{id}', 'deleteAchievement')->name('admin-achievement-delete');
-        Route::match(['GET', 'POST'], '/achievement/create', 'createAchievement')->name('admin-achievement-create');
-        Route::get('/requirements', 'requirements')->name('admin-requirements');
-        Route::delete('/requirements/{id}', 'deleteRequirement')->name('admin-requirement-delete');
-        Route::delete('/calendar/{id}', 'deleteCalendar')->name('admin-calendar-delete');
-        Route::match(['GET', 'POST'], '/requirement/create', 'uploadRequirement')->name('admin-requirement-create');
+        Route::match(['GET', 'POST'], '/', 'index')->name('admin-index');
+        Route::middleware(['admin'])->group(function () {
+            Route::match(['GET', 'POST'], '/staff/create', 'createStaff')->name('admin-staff-create');
+            Route::get('/staffs', 'staffs')->name('admin-staffs');
+            Route::delete('/staffs/{id}', 'deleteStaff')->name('admin-staff-delete');
+            Route::get('/testimonials', 'testimonials')->name('admin-testimonials');
+            Route::delete('/testimonials/{id}', 'deleteTestimonial')->name('admin-testimonial-delete');
+            Route::match(['GET', 'POST'], '/testimonial/create', 'createTestimonial')->name('admin-testimonial-create');
+            Route::get('/excos', 'excos')->name('admin-excos');
+            Route::delete('/excos/{id}', 'deleteExco')->name('admin-exco-delete');
+            Route::match(['GET', 'POST'], '/exco/create', 'createExco')->name('admin-exco-create');
+            Route::get('/news', 'news')->name('admin-news');
+            Route::delete('/news/{id}', 'deleteNews')->name('admin-news-delete');
+            Route::match(['GET', 'POST'], '/news/create', 'createNews')->name('admin-news-create');
+            Route::get('/achievements', 'achievements')->name('admin-achievements');
+            Route::delete('/achievements/{id}', 'deleteAchievement')->name('admin-achievement-delete');
+            Route::match(['GET', 'POST'], '/achievement/create', 'createAchievement')->name('admin-achievement-create');
+            Route::get('/requirements', 'requirements')->name('admin-requirements');
+            Route::delete('/requirements/{id}', 'deleteRequirement')->name('admin-requirement-delete');
+            Route::delete('/calendar/{id}', 'deleteCalendar')->name('admin-calendar-delete');
+            Route::match(['GET', 'POST'], '/requirement/create', 'uploadRequirement')->name('admin-requirement-create');
+            Route::match(['GET', 'POST'], '/department/create', 'createDepartment')->name('admin-department-create');
+            Route::match(['GET', 'POST'], '/option/create', 'createOption')->name('admin-department-option-create');
+            Route::get('/courses', 'courses')->name('admin-courses');
+            Route::delete('/courses/{id}', 'deleteCourse')->name('admin-course-delete');
+            Route::match(['GET', 'POST'], '/course/create', 'createCourse')->name('admin-course-create');
+            Route::get('/frequently-asked-questions', 'faqs')->name('admin-faqs');
+            Route::delete('/faqs/{id}', 'deleteFaq')->name('admin-faq-delete');
+            Route::match(['GET', 'POST'], '/faq/create', 'createFaq')->name('admin-faq-create');
+        });
     });
 
-    Route::controller(HelperController::class)->group(function () {
-        Route::post('/add-skill', 'addSkill');
-        Route::post('/add-book-publication', 'addBookOrPublication');
-        Route::post('/upload/image', 'uploadImage')->name('image-upload');
-    });
+    Route::controller(HelperController::class)
+        ->middleware(['admin'])
+        ->group(function () {
+            Route::post('/add-skill', 'addSkill');
+            Route::post('/add-book-publication', 'addBookOrPublication');
+            Route::post('/upload/image', 'uploadImage')->name('image-upload');
+        });
 });
 
 Route::controller(MainController::class)

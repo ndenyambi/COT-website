@@ -23,6 +23,7 @@
     <script src="/js/jquery.min.js"></script>
     <script src="/js/bootstrap.bundle.min.js"></script>
     <script src="/js/all.js"></script>
+    <script src="/js/admin/main.js"></script>
     <script src="/js/admin/skill.js"></script>
     <script src="/js/admin/book-publication.js"></script>
     <script src="/js/admin/admin.js"></script>

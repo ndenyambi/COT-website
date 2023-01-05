@@ -32,7 +32,7 @@ Route::controller(AdminController::class)->group(function () {
 });
 
 Route::controller(HelperController::class)->group(function () {
-    Route::get('register', 'register');
+    Route::post('register', 'register');
     Route::post('login', 'login');
     Route::put('comment/{id}', 'comment')->middleware('auth:sanctum');
 });

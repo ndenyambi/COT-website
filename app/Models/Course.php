@@ -18,4 +18,9 @@ class Course extends Model
         'option_id',
         'semester',
     ];
+
+    public function option()
+    {
+        return $this->belongsTo(Option::class);
+    }
 }

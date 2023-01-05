@@ -26,6 +26,11 @@
     background-size: cover;
     background-position: center;
     position: relative;
+}
+
+.login-form h1,
+.login-form p,
+.login-form label {
     text-transform: capitalize;
 }
 

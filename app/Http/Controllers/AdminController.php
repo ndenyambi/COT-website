@@ -4,13 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\HelperController as Help;
 use App\Models\Achievement;
+use App\Models\Course;
 use App\Models\Department;
 use App\Models\Exco;
+use App\Models\Faq;
 use App\Models\News;
+use App\Models\Option;
 use App\Models\Requirement;
 use App\Models\Staff;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
@@ -124,7 +129,7 @@ class AdminController extends Controller
     {
         if ($request->isMethod('GET')) {
             $classes = ['level 200', 'level 300', 'level 400', 'masters'];
-            $depts = ['computer', 'electrical', 'mechanical'];
+            $depts = Help::departments();
             return view('admin.create-requirement', compact('classes', 'depts'));
         }
 
@@ -151,6 +156,15 @@ class AdminController extends Controller
 
     public function createDepartment(Request $request)
     {
+        if ($request->isMethod('GET')) {
+            $depts = Help::departments();
+            $types = ['undergraduate', 'postgraduate'];
+            $qualifications = Help::qualifications();
+            return view('admin.create-department', compact(
+                'depts', 'types', 'qualifications'
+            ));
+        }
+
         $data = $request->validate([
             'name' => 'required|string',
             'description' => 'required|string',
@@ -172,12 +186,18 @@ class AdminController extends Controller
 
         Department::create($data);
 
-        return response("Department created!", 201);
+        return back()->with('success', 'Department created!');
     }
 
-    public function createOption(Request $request, $dept_id)
+    public function createOption(Request $request)
     {
-        $department = Department::findOrFail($dept_id);
+        if ($request->isMethod('GET')) {
+            $depts = Department::all();
+            $options = Help::options();
+            $degrees = Help::degrees();
+            return view('admin.create-option', compact('depts', 'options', 'degrees'));
+        }
+
         $data = $request->validate([
             'name' => 'required|string',
             'description' => 'required|string',
@@ -185,7 +205,10 @@ class AdminController extends Controller
             'skills' => 'required|string',
             'opportunities' => 'required|string',
             'degree' => 'required|string',
+            'department_id' => 'required|integer',
         ]);
+
+        $department = Department::findOrFail($request->department_id);
 
         $data['objectives'] = json_encode(
             explode('|', $data['objectives'])
@@ -199,12 +222,35 @@ class AdminController extends Controller
 
         $department->options()->create($data);
 
-        return response("Option created!", 201);
+        return back()->with('success', 'Option created!');
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        return view('admin.index');
+        if (Gate::allows('admin')) {
+            return redirect()->route('admin-staffs');
+        }
+
+        if ($request->isMethod('GET')) {
+            return view('admin.index');
+        }
+
+        $credentials = $request->validate([
+            'name' => 'required|string',
+            'password' => 'required|string',
+        ]);
+
+        if (Auth::attemptWhen($credentials, function ($user) {
+            return $user->is_admin;
+        })) {
+            // Authentication successful.
+            $request->session()->regenerate();
+            return redirect()->intended('staffs');
+        }
+        // Authentication not successful.
+        return back()->withErrors([
+            'name' => 'Invalid username or password.',
+        ])->onlyInput('name');
     }
 
     public function createStaff(Request $request)
@@ -375,5 +421,79 @@ class AdminController extends Controller
         Storage::disk('public')->delete($calendar->photo);
         $calendar->delete();
         return back()->with('success', 'Calendar deleted!');
+    }
+
+    public function courses()
+    {
+        $courses = Course::paginate(20);
+        foreach ($courses as $course) {
+            $option = $course->option()->first();
+            $course->option = $option->name;
+        }
+
+        return view('admin.courses', compact('courses'));
+    }
+
+    public function deleteCourse($id)
+    {
+        $course = Course::findOrFail($id);
+        $course->delete();
+        return back()->with('success', 'Course deleted!');
+    }
+
+    public function createCourse(Request $request)
+    {
+        if ($request->isMethod('GET')) {
+            $nums = Help::creditValues();
+            $levels = Help::levels();
+            $options = Option::all();
+            return view('admin.create-course', compact('nums', 'levels', 'options'));
+        }
+
+        $request->validate([
+            'code' => 'required|string',
+            'title' => 'required|string',
+            'credit_value' => 'required|integer',
+            'master' => 'required|string',
+            'level' => 'required|string',
+            'semester' => 'required|string',
+            'option_id' => 'required|integer',
+        ]);
+
+        $data = $request->except(['option_id']);
+
+        $option = Option::findOrFail($request->option_id);
+        $option->courses()->create($data);
+
+        return back()->with('success', 'Course info uploaded successfully.');
+    }
+
+    public function faqs()
+    {
+        $faqs = Faq::paginate(10);
+        return view('admin.faqs', compact('faqs'));
+    }
+
+    public function deleteFaq($id)
+    {
+        $faq = Faq::findOrFail($id);
+        $faq->delete();
+        return back()->with('success', 'FAQ deleted!');
+    }
+
+    public function createFaq(Request $request)
+    {
+        if ($request->isMethod('GET')) {
+            return view('admin.create-faq');
+        }
+
+        $data = $request->validate([
+            'title' => 'required|string',
+            'description' => 'required|string',
+        ]);
+
+        Faq::create($data);
+
+        return back()->with('success', 'FAQ created!');
     }
 }

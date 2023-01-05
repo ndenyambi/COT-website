@@ -503,6 +503,7 @@ body {
 #faq .accordion-button {
     color: var(--secondary);
     font-weight: bold;
+    box-shadow: none;
 }
 
 .pagination .page-item:not(.active) .page-link {

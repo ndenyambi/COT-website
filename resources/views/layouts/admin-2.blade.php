@@ -89,6 +89,51 @@
                                     </li>
                                 </ul>
                             </li>
+                            <!-- One link -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle  {{ request()->routeIs('admin-department*') ? 'active' : '' }}"
+                                    aria-current="page" data-bs-toggle="dropdown" href="#">
+                                    <span><i class="fas fa-school"></i></span>
+                                    <span>departments</span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="{{ route('admin-department-create') }}">create</a>
+                                    </li>
+                                    <li><a class="dropdown-item"
+                                            href="{{ route('admin-department-option-create') }}">create
+                                            option</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <!-- One link -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle  {{ request()->routeIs('admin-course*') ? 'active' : '' }}"
+                                    aria-current="page" data-bs-toggle="dropdown" href="#">
+                                    <span><i class="fas fa-book"></i></span>
+                                    <span>courses</span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="{{ route('admin-courses') }}">show</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="{{ route('admin-course-create') }}">create</a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <!-- One link -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle  {{ request()->routeIs('admin-faq*') ? 'active' : '' }}"
+                                    aria-current="page" data-bs-toggle="dropdown" href="#">
+                                    <span><i class="fas fa-question"></i></span>
+                                    <span>FAQs</span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="{{ route('admin-faqs') }}">show</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="{{ route('admin-faq-create') }}">create</a>
+                                    </li>
+                                </ul>
+                            </li>
 
                         </ul>
                     </div>
@@ -109,8 +154,8 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                    aria-expanded="false">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
                                     admin
                                 </a>
                                 <ul class="dropdown-menu">

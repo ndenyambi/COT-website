@@ -72,7 +72,7 @@
                         </div>
                     </div>
                     <div class="mb-3">
-                        <button type="submit" class="btn btn-cot-2 btn-lg">Create Achievement</button>
+                        <button type="submit" class="btn btn-cot-2 btn-lg">Create Now</button>
                     </div>
                 </form>
             </div>

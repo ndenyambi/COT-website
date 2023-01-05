@@ -23,4 +23,9 @@ class Option extends Model
     {
         return $this->hasMany(Course::class);
     }
+
+    public function department()
+    {
+        return $this->belongsTo(department::class);
+    }
 }

@@ -178,4 +178,86 @@ class HelperController extends Controller
 
         return response(['url' => "/storage/$imagePath"]);
     }
+
+    public static function qualifications()
+    {
+        $qualifications = [
+            'bachelor of technology',
+            'master of technology',
+            'HND (higher national diploma)',
+        ];
+
+        return $qualifications;
+    }
+
+    public static function departments()
+    {
+        $departments = [
+            'computer',
+            'electrical',
+            'mechanical',
+        ];
+
+        return $departments;
+    }
+
+    public static function options()
+    {
+        $options = [
+            /** Computer */
+            'software',
+            'network',
+
+            /** Electrical */
+            'telecommunication',
+            'power electronics',
+            'renewable energy',
+            'biomedical equipments',
+
+            /** Mechanical */
+            'mechatronics',
+            'manufacturing',
+            'thermo fluid',
+            'automobile',
+            'coastal engineering',
+        ];
+        return $options;
+    }
+
+    public static function degrees()
+    {
+        $degrees = [
+            'B-Tech Computer Engineering',
+            'B-Tech Electrical Engineering',
+            'B-Tech Mechanical Engineering',
+            'M-Tech Computer Engineering',
+            'M-Tech Electrical Engineering',
+            'M-Tech Mechanical Engineering',
+        ];
+        return $degrees;
+    }
+
+    public static function creditValues()
+    {
+        $cv = [];
+        for ($i = 1; $i < 16; $i++) {
+            $cv[] = $i;
+        }
+
+        return $cv;
+    }
+
+    public static function levels()
+    {
+        $levels = [
+            'level 200',
+            'level 300',
+            'level 400',
+            'masters 1',
+            'masters 2',
+            'HND',
+        ];
+
+        return $levels;
+    }
 }
