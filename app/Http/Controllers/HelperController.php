@@ -69,7 +69,7 @@ class HelperController extends Controller
         ]);
 
         return response()->json([
-            'photo' => "/storage/$user->photo",
+            'photo' => $user->photo, //Don't prepend /storage as the image comes from google.
             'name' => $user->name,
             'comment' => $comment->comment,
             'time' => $comment->created_at->diffForHumans(),

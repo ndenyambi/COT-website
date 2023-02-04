@@ -12,7 +12,7 @@
         <div class="carousel-inner">
             @foreach ([1, 2, 3] as $n)
                 <div class="carousel-item {{ $n == 1 ? 'active' : '' }}" data-bs-interval="5000">
-                    <img src="/storage/img/hero-{{ $n }}.jpg" class="d-block w-100"
+                    <img src="/storage/img/hero-{{ $n }}.jpg" class="d-block w-100 bac-img"
                         alt="{{ config('app.name') }}">
                     <div class="carousel-caption">
                         <div class="row">
@@ -24,7 +24,7 @@
                                 <a href="{{ route('about') }}" class="btn btn-lg btn-cot px-5 text-capitalize">about us</a>
                             </div>
                             <div class="col-lg-3 order-1 order-lg-2">
-                                <img src="/storage/img/cot.png" alt="{{ config('app.name') }}" class="img-fluid">
+                                <img src="/storage/img/cot.png" alt="{{ config('app.name') }}" class="img-fluid hero-logo">
                             </div>
                         </div>
                     </div>
@@ -311,7 +311,7 @@
                                 <img src="/storage/{{ $test->photo }}" alt="{{ config('app.name') }}"
                                     class="test-profile">
                                 <h5 class="text-capitalize">{{ $test->name }}</h5>
-                                <p>{{ $test->description }}</p>
+                                <p class="review">{{ $test->description }}</p>
                             </div>
                         </div>
                     @endforeach

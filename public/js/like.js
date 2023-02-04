@@ -8,7 +8,7 @@ function like(id, auth) {
         $('#google-signin').show(2000);
         return setTimeout(() => {
             $('#google-signin').hide(2000);
-        }, 5000);
+        }, 30000);
     }
 
 
@@ -36,7 +36,7 @@ function openCommentModal(auth) {
         $('#google-signin').show(2000);
         return setTimeout(() => {
             $('#google-signin').hide(2000);
-        }, 5000);
+        }, 30000);
     } else {
         return $('#triggerModal').click();
     }
@@ -83,7 +83,7 @@ async function postComment(id) {
 
             $('#modalBtn').text('post comment');
             close.click()
-                // Putting the created comment at the top of the list.
+            // Putting the created comment at the top of the list.
             commentSection.prepend(
                 `  
                     <div class="mb-3 comment">

@@ -169,9 +169,10 @@
     border-bottom: 2px solid var(--secondary);
 }
 
-.dropdown:hover .dropdown-menu {
+
+/* .dropdown:hover .dropdown-menu {
     display: block;
-}
+} */
 
 .sidebar .nav-link {
     color: var(--tertiary);
@@ -185,15 +186,10 @@
     font-weight: 600;
 }
 
-.sidebar .active,
-.sidebar .nav-link:hover {
+.sidebar .active {
     background-color: hsla(0, 0%, 100%, 0.23);
     margin-right: 1rem;
     border-radius: 5px;
-}
-
-.sidebar .nav-link:hover:not(.active) {
-    margin-top: 1rem;
 }
 
 .sidebar-container {

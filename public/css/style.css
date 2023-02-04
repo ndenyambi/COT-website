@@ -1,13 +1,12 @@
 :root {
-    --primary: #1B325C;
-    --secondary: #F4BF00;
+    --primary: #1b325c;
+    --secondary: #f4bf00;
     --tertiary: white;
-    --footer-widget: #192E55;
+    --footer-widget: #192e55;
     --font-family: "Roboto Slab", Sans-serif;
     --muted: rgba(255, 255, 255, 0.76);
-    --skills: #F3F8F9;
+    --skills: #f3f8f9;
 }
-
 
 /* Jumbo */
 
@@ -67,9 +66,7 @@
     margin-right: 0 !important;
 }
 
-
 /* End of jumbo */
-
 
 /* Same for all carousels */
 
@@ -91,7 +88,6 @@
     left: 0;
     opacity: 0.7;
 }
-
 
 /* End of same */
 
@@ -183,18 +179,6 @@
 .btn-cot:hover {
     background-color: var(--primary);
     color: var(--tertiary);
-}
-
-#hero .carousel-indicators {
-    text-align: left;
-    float: left;
-    left: 0;
-    right: inherit;
-    bottom: 4rem;
-}
-
-#hero .carousel-indicators button {
-    margin-right: 1rem !important;
 }
 
 .section-title {
@@ -457,7 +441,7 @@ body {
 }
 
 .footer-widget .post a:hover {
-    color: var(--secondary)
+    color: var(--secondary);
 }
 
 .footer-widget .post-date {
@@ -665,12 +649,12 @@ body {
     border-color: var(--secondary);
 }
 
-#news .btn[type=submit] {
+#news .btn[type="submit"] {
     color: var(--primary);
     font-weight: bold;
 }
 
-#news .btn[type=submit]:hover {
+#news .btn[type="submit"]:hover {
     color: var(--tertiary);
 }
 
@@ -843,7 +827,6 @@ body {
     font-style: italic;
 }
 
-
 /* Navbar */
 
 #navbar .header {
@@ -969,7 +952,6 @@ body {
     margin-right: 0.5rem;
 }
 
-
 /* End of navbar */
 
 .signin {
@@ -1016,6 +998,10 @@ body {
     text-transform: capitalize;
 }
 
+.news-card {
+    border: 0;
+}
+
 @media (max-width: 991px) {
     #news .card-title a {
         font-size: 19px;
@@ -1051,11 +1037,12 @@ body {
     #footer .social-media a {
         margin-left: 0 !important;
     }
+    .bac-img,
     #hero .carousel-item {
-        height: 93vh;
+        height: 500px;
     }
-    #hero .carousel-item img {
-        height: 100%;
+    .hero-logo {
+        width: 90px !important;
     }
     #hero .carousel-caption {
         bottom: 0;
@@ -1068,18 +1055,14 @@ body {
     }
     #hero .carousel-caption h5 {
         margin-top: 1rem;
-        font-size: 27px;
-        line-height: 2.5rem;
+        font-size: 22px !important;
+        line-height: 1.8rem;
     }
     #hero .carousel-caption p {
-        font-size: 20px;
+        font-size: 19px !important;
     }
     #hero .carousel-indicators {
-        text-align: center;
-        float: none;
-        left: 23%;
-        right: inherit;
-        bottom: 10%;
+        bottom: 20px !important;
     }
     /* #about p {
         font-size: 25px !important;
@@ -1096,11 +1079,20 @@ body {
         width: 100% !important;
     }
     #testimonials .test-bg-img {
-        height: 700px;
+        height: 450px;
     }
     #testimonials .carousel-caption {
-        bottom: 15%;
+        /* bottom: 15%; */
+        left: 10px;
+        right: 10px;
         top: 5%;
+    }
+    .test-profile {
+        width: 90px;
+        height: 90px;
+    }
+    .review {
+        font-size: 14px;
     }
     #jumbo h1 {
         font-size: 2.5rem;
@@ -1133,6 +1125,10 @@ body {
     }
     #hero .carousel-caption img {
         margin-top: 4rem !important;
+    }
+    .news-card img {
+        height: 250px !important;
+        max-height: 250px !important;
     }
 }
 
@@ -1193,5 +1189,46 @@ body {
     #hero .carousel-indicators button {
         width: 15px !important;
         height: 15px !important;
+    }
+}
+
+@media (min-width: 992px) {
+    #hero .carousel-indicators {
+        text-align: left !important;
+        float: left !important;
+        left: 0 !important;
+        right: inherit !important;
+        bottom: 3rem;
+    }
+
+    #hero .carousel-indicators button {
+        margin-right: 1rem !important;
+    }
+
+    .news-cbody {
+        position: relative;
+        width: inherit;
+    }
+
+    .to-bottom {
+        position: absolute;
+        bottom: 10px;
+        right: 1rem;
+        left: 1rem;
+    }
+
+    .news-card {
+        height: 200px !important;
+        max-height: 200px !important;
+    }
+
+    .news-card .row,
+    .news-card .col-md-4,
+    .news-card .col-md-8 {
+        height: inherit !important;
+    }
+
+    .news-cbody p {
+        font-size: 15px;
     }
 }

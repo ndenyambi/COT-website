@@ -1,5 +1,5 @@
 // Hide .contact-social section on the navbar when 100vh has been scrolled
-$(window).scroll(function() {
+$(window).scroll(function () {
     const contactSect = $('#header-contact-social');
     const scroll = $(window).scrollTop();
     const screenHeight = $(window).height();
@@ -32,7 +32,7 @@ $(document).ready(() => {
 
     setTimeout(() => {
         $('#google-signin').hide(2000);
-    }, 5000);
+    }, 30000);
 });
 
 $('#contact-btn').click(() => {

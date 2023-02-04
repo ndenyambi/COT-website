@@ -17,14 +17,14 @@
                         @if ($news->count() > 0)
                             <!-- One news post -->
                             @foreach ($news as $n)
-                                <div class="card mb-3">
+                                <div class="card news-card mb-3">
                                     <div class="row g-0">
                                         <div class="col-md-4">
                                             <img src="/storage/{{ $n->photo }}"
                                                 class="img-fluid rounded-start h-100 w-100" alt="{{ $n->title }}">
                                         </div>
                                         <div class="col-md-8">
-                                            <div class="card-body w-100 h-100">
+                                            <div class="card-body news-cbody w-100 h-100">
                                                 <h5 class="card-title">
                                                     <a
                                                         href="{{ route('single-news', ['title' => str_replace(' ', '-', $n->title)]) }}">
@@ -32,22 +32,25 @@
                                                     </a>
                                                 </h5>
                                                 <p class="card-text">{{ $n->sub_text }}...</p>
-                                                <hr>
-                                                <div
-                                                    class="card-text fw-bold d-flex justify-content-between align-items-center likes-comments">
-                                                    <div><small>{{ $n->created_at->diffForHumans() }}</small></div>
-                                                    <div class="d-flex align-content-center">
-                                                        <div class="me-4" style="cursor:pointer" data-bs-toggle="tooltip"
-                                                            title="Click to like and unlike"
-                                                            onclick="like({{ $n->id }}, {{ Auth::check() }})"><small>
-                                                                <i class="{{ $n->liked ? 'fas' : 'far' }} fa-thumbs-up"
-                                                                    id="like-{{ $n->id }}"></i></small>
-                                                            <span
-                                                                id="like-count-{{ $n->id }}">{{ $n->likes()->count() }}</span>
-                                                        </div>
-                                                        <div>
-                                                            <small><i class="far fa-comment"></i></small>
-                                                            <span>{{ $n->comments()->count() }}</span>
+                                                <div class="to-bottom">
+                                                    <hr>
+                                                    <div
+                                                        class="card-text fw-bold d-flex justify-content-between align-items-center likes-comments">
+                                                        <div><small>{{ $n->created_at->diffForHumans() }}</small></div>
+                                                        <div class="d-flex align-content-center">
+                                                            <div class="me-4" style="cursor:pointer"
+                                                                data-bs-toggle="tooltip" title="Click to like and unlike"
+                                                                onclick="like({{ $n->id }}, {{ Auth::check() }})">
+                                                                <small>
+                                                                    <i class="{{ $n->liked ? 'fas' : 'far' }} fa-thumbs-up"
+                                                                        id="like-{{ $n->id }}"></i></small>
+                                                                <span
+                                                                    id="like-count-{{ $n->id }}">{{ $n->likes()->count() }}</span>
+                                                            </div>
+                                                            <div>
+                                                                <small><i class="far fa-comment"></i></small>
+                                                                <span>{{ $n->comments()->count() }}</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>

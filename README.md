@@ -67,5 +67,6 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 ### Relevant infomation about COT Buea
 
-[University of Buea search](https://www.ubuea.cm/?s=college+of+technology&submit=Search)
-[COT on UB website](https://www.ubuea.cm/college-of-technology/)
+-   [University of Buea search](https://www.ubuea.cm/?s=college+of+technology&submit=Search)
+
+-   [COT on UB website](https://www.ubuea.cm/college-of-technology/)

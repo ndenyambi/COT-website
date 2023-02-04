@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\HelperController;
 use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Route;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 |
  */
 
-Route::domain('admin.' . config('app.url'))->group(function () {
+Route::domain('admin.' . env('APP_SUB_URL'))->group(function () {
     Route::controller(AdminController::class)->group(function () {
         Route::match(['GET', 'POST'], '/', 'index')->name('admin-index');
         Route::middleware(['admin'])->group(function () {
@@ -85,4 +86,11 @@ Route::controller(HelperController::class)
         Route::get('like/{id}', 'like')->middleware('auth');
         Route::put('comment/{id}', 'comment')->middleware('auth');
         Route::post('logout', 'logout')->name('logout');
+    });
+
+Route::controller(GoogleController::class)
+    ->prefix('google')
+    ->group(function () {
+        Route::get('/redirect', 'redirect');
+        Route::get('/callback', 'callback');
     });

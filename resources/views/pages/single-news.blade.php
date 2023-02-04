@@ -52,7 +52,7 @@
                         @foreach ($comments as $c)
                             <div class="mb-3 comment">
                                 <div class="d-flex">
-                                    <img src="/storage/{{ $c->user()->first()->photo }}" alt="{{ config('app.name') }}">
+                                    <img src="{{ $c->user()->first()->photo }}" alt="{{ config('app.name') }}">
                                     <div class="ms-3">
                                         <h4>{{ $c->user()->first()->name }}</h4>
                                         <div class="ago"><small>{{ $c->created_at->diffForHumans() }}</small></div>
