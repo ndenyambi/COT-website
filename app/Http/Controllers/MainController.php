@@ -6,6 +6,7 @@ use App\Http\Controllers\HelperController as Help;
 use App\Mail\Contact;
 use App\Models\Achievement;
 use App\Models\Department;
+use App\Models\Developer;
 use App\Models\Exco;
 use App\Models\Faq;
 use App\Models\News;
@@ -20,8 +21,10 @@ class MainController extends Controller
     public function index()
     {
         $faqs = Faq::limit(5)->get();
-        $staffs = Staff::limit(4)->get();
+        $staffs = Staff::all();
+        $staffs_lg = Help::spiltArrayIntoSubArrays($staffs, 4);
         $testimonials = Testimonial::all();
+        $developers = Developer::all();
         $dept_data = [
             'computer' => 'software',
             'electrical' => 'telecommunication',
@@ -30,7 +33,8 @@ class MainController extends Controller
 
         $cont_data = ['hnd', 'twcet', 'cisco'];
         return view('pages.index', compact(
-            'faqs', 'testimonials', 'staffs', 'dept_data', 'cont_data'
+            'faqs', 'testimonials', 'staffs', 'dept_data',
+            'cont_data', 'staffs_lg', 'developers',
         ));
     }
     public function about()
@@ -60,6 +64,7 @@ class MainController extends Controller
     }
     public function departmentalPrograms($type, $dept, $option)
     {
+        $option = str_replace('-', ' ', $option);
         $type = strtolower($type);
         $dept = strtolower($dept);
         $opt = strtolower($option);
@@ -86,8 +91,13 @@ class MainController extends Controller
         $option->skills = json_decode($option->skills);
         $option->opportunities = json_decode($option->opportunities);
 
+        $communique = Requirement::where('communique', '!=', null)->first();
+        if ($communique) {
+            $communique = $communique->communique;
+        }
+
         return view('pages.department', compact(
-            'department', 'options', 'option', 'courses', 'type',
+            'department', 'options', 'option', 'courses', 'type', 'communique',
         ));
     }
     public function continuousTraining($option)
@@ -148,6 +158,7 @@ class MainController extends Controller
         if ($calendar) {
             $calendar = $calendar->ub_calendar;
         }
+
         $requirements = Requirement::where('department', $department)->get();
         return view('pages.requirements', compact('calendar', 'requirements', 'departments', 'department'));
     }
@@ -159,7 +170,7 @@ class MainController extends Controller
     public function staffs()
     {
         $staffs = Staff::paginate(8, [
-            'name', 'photo', 'photo', 'twitter',
+            'name', 'post', 'photo', 'twitter',
             'instagram', 'linkedin', 'facebook',
         ]);
 

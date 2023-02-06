@@ -7,9 +7,7 @@
             <div class="section-title">
                 <h1>description</h1>
             </div>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur nostrum et rerum harum itaque nam maiores.
-                At consequatur esse labore inventore obcaecati consequuntur in quibusdam distinctio ipsam. Rem, deleniti
-                soluta.</p>
+            <p>This page showcases innovative projects, ideas and achievements that concerns COT students.</p>
             <hr>
             <!-- Student's achievements -->
 
@@ -28,7 +26,8 @@
                             <p>{{ $item->description }}</p>
                         </div>
                         <div class="col-lg-6 order-1 order-lg-2 mb-3">
-                            <img src="/storage/{{ $item->photo }}" alt="{{ $item->name }}" class="img-fluid w-100 h-100">
+                            <img src="/storage/{{ $item->photo }}" alt="{{ $item->name }}"
+                                class="img-fluid w-100 ach-img">
                         </div>
                     </div>
                     <hr>

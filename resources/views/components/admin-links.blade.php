@@ -119,3 +119,17 @@
          </li>
      </ul>
  </li>
+
+ <!-- One link -->
+ <li class="nav-item dropdown">
+     <a class="nav-link dropdown-toggle  {{ request()->routeIs('admin-developer*') ? 'active' : '' }}"
+         aria-current="page" data-bs-toggle="dropdown" href="#">
+         <span><i class="fas fa-user"></i></span>
+         <span>Developers</span>
+     </a>
+     <ul class="dropdown-menu">
+         <li><a class="dropdown-item" href="{{ route('admin-developers') }}">show</a></li>
+         <li><a class="dropdown-item" href="{{ route('admin-developer-create') }}">create</a>
+         </li>
+     </ul>
+ </li>

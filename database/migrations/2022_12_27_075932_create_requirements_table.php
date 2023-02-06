@@ -19,6 +19,7 @@ class CreateRequirementsTable extends Migration
             $table->enum('class', ['level 200', 'level 300', 'level 400', 'masters'])->nullable();
             $table->string('photo')->nullable();
             $table->enum('department', ['computer', 'electrical', 'mechanical'])->nullable();
+            $table->string('communique')->nullable();
             $table->timestamps();
         });
     }

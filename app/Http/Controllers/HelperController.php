@@ -271,4 +271,20 @@ class HelperController extends Controller
 
         return redirect('/');
     }
+
+    public static function spiltArrayIntoSubArrays($data, int $n)
+    {
+        $results = [];
+        $subArray = [];
+
+        foreach ($data as $d) {
+            array_push($subArray, $d);
+            if (count($subArray) == $n) {
+                array_push($results, $subArray);
+                $subArray = [];
+            }
+        }
+
+        return $results;
+    }
 }

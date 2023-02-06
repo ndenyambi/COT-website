@@ -28,14 +28,16 @@
                     @foreach ($department->entry_requirements as $item)
                         <li class="list-group-item">{{ $item }}</li>
                     @endforeach
-                    <li class="list-group-item">
-                        <div class="mt-3">
-                            <a href="/storage/img/about.jpeg" class="btn btn-cot" download>
-                                <i class="fas fa-download"></i>
-                                <span class="ms-1">Download Communique</span>
-                            </a>
-                        </div>
-                    </li>
+                    @if ($type == 'undergraduate')
+                        <li class="list-group-item">
+                            <div class="mt-3">
+                                <a href="/storage/{{ $communique }}" class="btn btn-cot" download="COT communique">
+                                    <i class="fas fa-download"></i>
+                                    <span class="ms-1">Download Communique</span>
+                                </a>
+                            </div>
+                        </li>
+                    @endif
                 </ul>
             </div>
             <!-- Graduation requirements -->
@@ -59,7 +61,7 @@
                         <a class="nav-link {{ $item == $option->name ? 'active' : '' }}"
                             href="{{ route('departmental-programs', [
                                 'dept' => $department->name,
-                                'option' => $option->name,
+                                'option' => str_replace(' ', '-', $item),
                                 'type' => $type,
                             ]) }}">
                             {{ $item }}

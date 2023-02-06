@@ -8,9 +8,9 @@
                 <h1>the exco members</h1>
             </div>
             <p>
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Neque assumenda, autem rem laudantium voluptate
-                expedita quidem odit earum rerum ratione et molestiae explicabo tempore repudiandae vel ex ut dignissimos
-                doloribus?
+                Exco members are the student administrators under the university of Buea. This page showcases the Exco
+                members of COT under the COTECHSA, Computer, Electrical and Mechanical categories for the various academic
+                years.
             </p>
 
             <hr>
@@ -28,7 +28,7 @@
             <!-- selected department members -->
             <div class="d-lg-flex justify-content-lg-between align-items-lg-center mb-4 title-date">
                 <div class="section-title mt-4">
-                    <h4>COTECHSA members</h4>
+                    <h4>{{ $type == 'cotechsa' ? 'COTECHSA' : $type }} members</h4>
                 </div>
                 <form action="{{ route('change-year') }}" method="POST" id="changeYear">
                     @csrf

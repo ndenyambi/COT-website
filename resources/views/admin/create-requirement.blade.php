@@ -7,6 +7,25 @@
                 <div class="section-title">
                     <h1>upload requirement</h1>
                 </div>
+                <form action="{{ route('admin-communique') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label">Concour Communique <small class="text-muted">(Type: PDF)</small></label>
+                        <div class="input-group">
+                            <input
+                                class="form-control @error('communique')
+                        is-invalid
+                    @enderror"
+                                name="communique" value="{{ old('communique') }}" type="file" id="formFile">
+                            <button type="submit" class="btn btn-cot" type="button">Update</button>
+                            @error('communique')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="form-text">Whenever a new one is uploaded, it updates the current version.</div>
+                    </div>
+                </form>
+                <hr>
                 <form action="{{ route('admin-requirement-create') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="row">

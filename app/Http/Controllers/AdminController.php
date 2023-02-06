@@ -6,6 +6,7 @@ use App\Http\Controllers\HelperController as Help;
 use App\Models\Achievement;
 use App\Models\Course;
 use App\Models\Department;
+use App\Models\Developer;
 use App\Models\Exco;
 use App\Models\Faq;
 use App\Models\News;
@@ -496,4 +497,62 @@ class AdminController extends Controller
 
         return back()->with('success', 'FAQ created!');
     }
+
+    public function communique(Request $request)
+    {
+        $request->validate(['communique' => 'required|file|mimetypes:application/pdf']);
+
+        $data['communique'] = $request->file('communique')->store('requirements', 'public');
+
+        $communique = Requirement::where('communique', '!=', null)->first();
+        if ($communique) {
+            Storage::disk('public')->delete($communique->communique);
+            $communique->communique = $data['communique'];
+            $communique->update();
+        } else {
+            Requirement::create($data);
+        }
+
+        return back()->with('success', 'Communique updated!');
+    }
+
+    public function createDeveloper(Request $request)
+    {
+        if ($request->isMethod('GET')) {
+            return view('admin.create-developer');
+        }
+
+        $data = $request->validate([
+            'name' => 'required|string|min:3|unique:developers',
+            'description' => 'required|string',
+            'slogan' => 'required|string',
+            'github' => 'nullable|url',
+            'linkedin' => 'nullable|url',
+            'whatsapp' => 'nullable|url',
+            'email' => 'required|email',
+            'phone' => 'required|string',
+            'whatsapp_num' => 'required|string',
+            'photo' => 'required|image',
+        ]);
+
+        $data['photo'] = $request->file('photo')->store('developers', 'public');
+        Developer::create($data);
+
+        return back()->with('success', 'Developer created!');
+    }
+
+    public function developers()
+    {
+        $developers = Developer::paginate(10);
+        return view('admin.developers', compact('developers'));
+    }
+
+    public function deleteDeveloper($id)
+    {
+        $developer = Developer::findOrFail($id);
+        Storage::disk('public')->delete($developer->photo);
+        $developer->delete();
+        return back()->with('success', 'Developer deleted!');
+    }
+
 }

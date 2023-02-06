@@ -232,32 +232,85 @@
             <div class="section-title">
                 <h1>our staffs</h1>
             </div>
-            <div class="row">
-                @foreach ($staffs as $staff)
-                    <div class="col-sm-6 col-lg-3 mb-3">
-                        <div class="member">
-                            <img src="/storage/{{ $staff->photo }}" alt="{{ $staff->name }}" class="img-fluid">
-                            <div class="info p-2">
-                                <h5>
-                                    <a href="{{ route('staff', ['name' => str_replace(' ', '-', $staff->name)]) }}">
-                                        {{ $staff->name }}
-                                    </a>
-                                </h5>
-                                <p>{{ $staff->post }}</p>
-                                <div class="icons d-flex justify-content-around">
-                                    <a href="{{ $staff->facebook }}" target="_blank"><i
-                                            class="fab fa-facebook-f"></i></a>
-                                    <a href="{{ $staff->twitter }}" target="_blank"><i class="fab fa-twitter"></i></a>
-                                    <a href="{{ $staff->linkedin }}" target="_blank"><i
-                                            class="fab fa-linkedin-in"></i></a>
-                                    <a href="{{ $staff->instagram }}" target="_blank"><i
-                                            class="fab fa-instagram"></i></a>
+
+            {{-- For sm to xxl screens --}}
+            <div id="staff-slider-sm" class="carousel slide d-none d-sm-block carousel-fade" data-bs-ride="carousel"
+                data-bs-pause="false">
+                <div class="carousel-inner">
+                    @foreach ($staffs_lg as $id => $item)
+                        <div class="carousel-item {{ $id == 0 ? 'active' : '' }}" data-bs-interval="5000">
+                            <div class="row">
+                                @foreach ($item as $staff)
+                                    <div class="col-sm-6 col-lg-3 mb-3">
+                                        <div class="member">
+                                            <img src="/storage/{{ $staff->photo }}" alt="{{ $staff->name }}"
+                                                class="img-fluid">
+                                            <div class="info p-2">
+                                                <h5>
+                                                    <a
+                                                        href="{{ route('staff', ['name' => str_replace(' ', '-', $staff->name)]) }}">
+                                                        {{ $staff->name }}
+                                                    </a>
+                                                </h5>
+                                                <p>{{ $staff->post }}</p>
+                                                <div class="icons d-flex justify-content-around">
+                                                    <a href="{{ $staff->facebook }}" target="_blank"><i
+                                                            class="fab fa-facebook-f"></i></a>
+                                                    <a href="{{ $staff->twitter }}" target="_blank"><i
+                                                            class="fab fa-twitter"></i></a>
+                                                    <a href="{{ $staff->linkedin }}" target="_blank"><i
+                                                            class="fab fa-linkedin-in"></i></a>
+                                                    <a href="{{ $staff->instagram }}" target="_blank"><i
+                                                            class="fab fa-instagram"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            {{-- End of sm to xxl screens --}}
+
+            {{-- For Mobile screens --}}
+            <div id="staff-slider-xs" class="carousel slide d-sm-none carousel-fade" data-bs-ride="carousel"
+                data-bs-pause="false">
+                <div class="carousel-inner">
+
+                    @foreach ($staffs as $id => $staff)
+                        <div class="carousel-item {{ $id == 0 ? 'active' : '' }}" data-bs-interval="5000">
+                            <div class="member">
+                                <img src="/storage/{{ $staff->photo }}" alt="{{ $staff->name }}" class="img-fluid">
+                                <div class="info p-2">
+                                    <h5>
+                                        <a href="{{ route('staff', ['name' => str_replace(' ', '-', $staff->name)]) }}">
+                                            {{ $staff->name }}
+                                        </a>
+                                    </h5>
+                                    <p>{{ $staff->post }}</p>
+                                    <div class="icons d-flex justify-content-around">
+                                        <a href="{{ $staff->facebook }}" target="_blank"><i
+                                                class="fab fa-facebook-f"></i></a>
+                                        <a href="{{ $staff->twitter }}" target="_blank"><i
+                                                class="fab fa-twitter"></i></a>
+                                        <a href="{{ $staff->linkedin }}" target="_blank"><i
+                                                class="fab fa-linkedin-in"></i></a>
+                                        <a href="{{ $staff->instagram }}" target="_blank"><i
+                                                class="fab fa-instagram"></i></a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+
+                </div>
             </div>
+            {{-- End mobile screens --}}
+
+
+
         </div>
     </section>
     <!-- End of our staffs -->
@@ -304,7 +357,7 @@
                 </div>
                 <div class="carousel-inner">
                     @foreach ($testimonials as $id => $test)
-                        <div class="carousel-item {{ $id == 0 ? 'active' : '' }}" data-bs-interval="5000">
+                        <div class="carousel-item {{ $id == 0 ? 'active' : '' }}" data-bs-interval="10000">
                             <img src="/storage/img/testimonials-bg.jpg" class="d-block w-100 test-bg-img"
                                 alt="{{ config('app.name') }}">
                             <div class="carousel-caption">
@@ -320,4 +373,62 @@
         </section>
         <!-- End of testimonials -->
     @endif
+
+    {{-- Developers' section --}}
+    <section id="developers" class="developers my-5">
+        <div class="container">
+            <div class="section-title text-center">
+                <h1>developers</h1>
+            </div>
+            <div id="dev-slider" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-pause="false">
+                <div class="carousel-inner">
+                    @foreach ($developers as $id => $developer)
+                        <div class="carousel-item {{ $id == 0 ? 'active' : '' }}" data-bs-interval="10000">
+                            <div class="row">
+                                <div class="col-sm-8 offset-sm-2 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+                                    <div class="card shadow-lg">
+                                        <img src="/storage/{{ $developer->photo }}" alt="{{ $developer->name }}"
+                                            class="card-img-top">
+                                        <div class="dev-info">
+                                            <div>
+                                                <p>{{ $developer->description }}</p>
+                                                <div class="dev-icons">
+                                                    <a href="{{ $developer->github ?? '#' }}"><i
+                                                            class="fab fa-github"></i></a>
+                                                    <a href="{{ $developer->linkedin ?? '#' }}"><i
+                                                            class="fab fa-linkedin-in"></i></a>
+                                                    <a href="mailto:{{ $developer->email }}"><i
+                                                            class="fas fa-envelope"></i></a>
+                                                    <a href="{{ $developer->whatsapp ?? '#' }}"><i
+                                                            class="fab fa-whatsapp"></i></a>
+                                                </div>
+                                                <div class="dev-sub">
+                                                    <div><i class="fas fa-envelope"></i> {{ $developer->email }}</div>
+                                                    <div><i class="fab fa-whatsapp"></i> {{ $developer->whatsapp_num }}
+                                                    </div>
+                                                    <div><i class="fas fa-phone-alt"></i> {{ $developer->phone }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="card-title">{{ $developer->name }}</div>
+                                            <p>{{ $developer->slogan }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <button class="carousel-control-prev d-none d-sm-block" type="button" data-bs-target="#dev-slider"
+                    data-bs-slide="prev">
+                    <div><i class="fas fa-less-than"></i></div>
+                </button>
+                <button class="carousel-control-next d-none d-sm-block" type="button" data-bs-target="#dev-slider"
+                    data-bs-slide="next">
+                    <div><i class="fas fa-greater-than"></i></div>
+                </button>
+            </div>
+    </section>
+    {{-- End of developers' section --}}
 @endsection

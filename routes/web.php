@@ -48,6 +48,10 @@ Route::domain('admin.' . env('APP_SUB_URL'))->group(function () {
             Route::get('/frequently-asked-questions', 'faqs')->name('admin-faqs');
             Route::delete('/faqs/{id}', 'deleteFaq')->name('admin-faq-delete');
             Route::match(['GET', 'POST'], '/faq/create', 'createFaq')->name('admin-faq-create');
+            Route::post('/communique', 'communique')->name('admin-communique');
+            Route::get('/developers', 'developers')->name('admin-developers');
+            Route::delete('/developers/{id}', 'deleteDeveloper')->name('admin-developer-delete');
+            Route::match(['GET', 'POST'], '/developer/create', 'createDeveloper')->name('admin-developer-create');
         });
     });
 

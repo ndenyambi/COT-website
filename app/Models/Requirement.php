@@ -14,5 +14,6 @@ class Requirement extends Model
         'class',
         'department',
         'photo',
+        'communique',
     ];
 }
