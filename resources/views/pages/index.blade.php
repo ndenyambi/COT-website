@@ -393,13 +393,13 @@
                                             <div>
                                                 <p>{{ $developer->description }}</p>
                                                 <div class="dev-icons">
-                                                    <a href="{{ $developer->github ?? '#' }}"><i
+                                                    <a href="{{ $developer->github ?? '#' }}" target="_blank"><i
                                                             class="fab fa-github"></i></a>
-                                                    <a href="{{ $developer->linkedin ?? '#' }}"><i
+                                                    <a href="{{ $developer->linkedin ?? '#' }}" target="_blank"><i
                                                             class="fab fa-linkedin-in"></i></a>
                                                     <a href="mailto:{{ $developer->email }}"><i
                                                             class="fas fa-envelope"></i></a>
-                                                    <a href="{{ $developer->whatsapp ?? '#' }}"><i
+                                                    <a href="{{ $developer->whatsapp ?? '#' }}" target="_blank"><i
                                                             class="fab fa-whatsapp"></i></a>
                                                 </div>
                                                 <div class="dev-sub">

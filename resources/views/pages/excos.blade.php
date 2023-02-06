@@ -56,6 +56,8 @@
                         </div>
                     @endforeach
                 </div>
+
+                {{ $excos->links() }}
             @else
                 <div class="alert alert-info text-center">
                     There are not Exco members for this option for this academic year.

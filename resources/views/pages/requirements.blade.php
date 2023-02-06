@@ -8,8 +8,8 @@
             <div class="section-title">
                 <h1>UB calendar</h1>
             </div>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas vitae officiis, vel amet rem porro repellat
-                expedita quasi minima quidem laudantium a architecto eaque voluptates veritatis quae sunt! Quaerat, in.</p>
+            <p>The university of Buea academic calendar is a document that contains the various activities needed to carried
+                out by the institution for a particular academic year.</p>
             <div class="my-3 text-center">
                 <a href="/storage/{{ $calendar }}" class="btn btn-cot" download="UB calendar">
                     <i class="fas fa-download"></i>
@@ -21,9 +21,8 @@
             <div class="section-title">
                 <h1>timetable</h1>
             </div>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nihil ad, assumenda explicabo quo omnis vitae
-                dolore doloremque quas magni hic, rerum facilis perspiciatis fugiat repudiandae est aliquam possimus
-                corporis excepturi?</p>
+            <p>The timetables contains the courses, venues and time per week for the various levels for each semester and
+                academic year for the various departments of the College of Technology</p>
             <!-- Departmental selector -->
             <div class="text-center mt-4">
                 <form action="{{ route('change-department') }}" id="changeDeptForm" method="post">

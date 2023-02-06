@@ -25,23 +25,29 @@
                         <div class="form-text">Whenever a new one is uploaded, it updates the current version.</div>
                     </div>
                 </form>
+                <form action="{{ route('admin-calendar') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label">UB Calendar <small class="text-muted">(Type: PDF)</small></label>
+                        <div class="input-group">
+                            <input
+                                class="form-control @error('ub_calendar')
+                        is-invalid
+                    @enderror"
+                                name="ub_calendar" value="{{ old('ub_calendar') }}" type="file" id="formFile">
+                            <button type="submit" class="btn btn-cot" type="button">Update</button>
+                            @error('ub_calendar')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="form-text">Whenever a new one is uploaded, it updates the current version.</div>
+                    </div>
+                </form>
                 <hr>
                 <form action="{{ route('admin-requirement-create') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="row">
                         <div class="col-md-7 order-2 order-md-1">
-                            <div class="mb-3">
-                                <label class="form-label">UB Calendar <small class="text-muted">(Type: PDF)</small></label>
-                                <input
-                                    class="form-control @error('ub_calendar')
-                                    is-invalid
-                                @enderror"
-                                    name="ub_calendar" value="{{ old('ub_calendar') }}" type="file" id="formFile">
-                                <div class="form-text">Please upload the calendar just once.</div>
-                                @error('ub_calendar')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
                             <div class="mb-3">
                                 <label class="form-label">Level <span class="text-danger">*</span></label>
                                 <select value="{{ old('class') }}" name="class"

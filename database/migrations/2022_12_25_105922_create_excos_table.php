@@ -20,6 +20,7 @@ class CreateExcosTable extends Migration
             $table->enum('type', ['cotechsa', 'computer', 'electrical', 'mechanical']);
             $table->string('photo');
             $table->string('academic_year');
+            $table->integer('pos');
             $table->timestamps();
         });
     }

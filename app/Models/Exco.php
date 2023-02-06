@@ -15,6 +15,7 @@ class Exco extends Model
         'photo',
         'type',
         'academic_year',
+        'pos',
 
     ];
 }

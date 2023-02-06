@@ -113,7 +113,9 @@ class MainController extends Controller
         $type = strtolower($type);
         $academic_years = Help::academicYears();
         abort_if(!in_array($type, $types) || !in_array($academic_year, $academic_years), 404);
-        $excos = Exco::where('type', $type)->where('academic_year', $academic_year)->get();
+        $excos = Exco::where('type', $type)
+            ->where('academic_year', $academic_year)
+            ->orderBy('pos', 'ASC')->paginate(8);
         return view('pages.excos', compact('excos', 'types', 'type', 'academic_years', 'academic_year'));
     }
     public function news(Request $request)

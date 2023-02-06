@@ -41,8 +41,9 @@ class AdminController extends Controller
 
     public function createExco(Request $request)
     {
+        $posts = Help::excoPosts();
+
         if ($request->isMethod('GET')) {
-            $posts = Help::excoPosts();
             $years = Help::academicYears();
             $types = ['cotechsa', 'computer', 'electrical', 'mechanical'];
             return view('admin.create-exco', compact('posts', 'years', 'types'));
@@ -55,6 +56,8 @@ class AdminController extends Controller
             'photo' => 'required|image',
             'academic_year' => 'required|string',
         ]);
+
+        $data['pos'] = array_search($request->post, $posts) + 1;
 
         $data['photo'] = $request->file('photo')->store(
             "excos/{$request->academic_year}",
@@ -126,6 +129,24 @@ class AdminController extends Controller
         return response("UB calendar created!", 201);
     }
 
+    public function uploadCalendar(Request $request)
+    {
+        $request->validate(['ub_calendar' => 'required|file|mimetypes:application/pdf']);
+
+        $data['ub_calendar'] = $request->file('ub_calendar')->store('requirements', 'public');
+
+        $ub_calendar = Requirement::where('ub_calendar', '!=', null)->first();
+        if ($ub_calendar) {
+            Storage::disk('public')->delete($ub_calendar->ub_calendar);
+            $ub_calendar->ub_calendar = $data['ub_calendar'];
+            $ub_calendar->update();
+        } else {
+            Requirement::create($data);
+        }
+
+        return back()->with('success', 'Calendar updated!');
+    }
+
     public function uploadRequirement(Request $request)
     {
         if ($request->isMethod('GET')) {
@@ -134,19 +155,11 @@ class AdminController extends Controller
             return view('admin.create-requirement', compact('classes', 'depts'));
         }
 
-        $request->validate([
+        $data = $request->validate([
             'class' => 'required|string',
             'department' => 'required|string',
             'photo' => 'required|image',
-            'ub_calendar' => 'nullable|file|mimetypes:application/pdf',
         ]);
-
-        $data = $request->except(['ub_calendar']);
-
-        if ($request->has('ub_calendar')) {
-            $path = $request->file('ub_calendar')->store('requirements', 'public');
-            Requirement::create(['ub_calendar' => $path]);
-        }
 
         $data['photo'] = $request->file('photo')->store("requirements/$request->department", 'public');
 
@@ -403,7 +416,9 @@ class AdminController extends Controller
 
     public function requirements()
     {
-        $requirements = Requirement::where('ub_calendar', '=', null)->paginate(10);
+        $requirements = Requirement::where('ub_calendar', '=', null)
+            ->where('communique', '=', null)
+            ->paginate(10);
         $calendar = Requirement::where('ub_calendar', '!=', null)->first();
         return view('admin.requirements', compact('requirements', 'calendar'));
     }
