@@ -74,9 +74,9 @@
                     <div class="card shadow-lg h-100">
                         <div class="card-header text-center">
                             <div class="icon">
-                                <i class="fas fa-4x fa-graduation-cap"></i>
+                                <i class="fab fa-4x fa-creative-commons-nc-jp"></i>
                             </div>
-                            <h4>under graduate</h4>
+                            <h4>undergraduate</h4>
                         </div>
                         <div class="card-body text-capitalize">
                             <ul class="list-group list-group-flush text-center">
@@ -94,9 +94,9 @@
                     <div class="card shadow-lg h-100">
                         <div class="card-header text-center">
                             <div class="icon">
-                                <i class="fas fa-4x fa-certificate"></i>
+                                <i class="fab fa-4x fa-creative-commons-nc"></i>
                             </div>
-                            <h4>post graduate</h4>
+                            <h4>postgraduate</h4>
                         </div>
                         <div class="card-body text-capitalize">
                             <ul class="list-group list-group-flush text-center">
@@ -114,7 +114,7 @@
                     <div class="card shadow-lg h-100">
                         <div class="card-header text-center">
                             <div class="icon">
-                                <i class="fas fa-4x fa-disease"></i>
+                                <i class="fab fa-4x fa-creative-commons-nc-eu"></i>
                             </div>
                             <h4>continuous training</h4>
                         </div>
@@ -183,13 +183,14 @@
                     <div class="card shadow-lg h-100">
                         <div class="card-header text-center">
                             <div class="icon">
-                                <i class="fas fa-4x fa-cubes"></i>
+                                <i class="fab fa-4x fa-hire-a-helper"></i>
                             </div>
-                            <h4>Technology</h4>
+                            <h4>employability</h4>
                         </div>
                         <div class="card-body">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis repellat nostrum iste
-                            magni non id!
+                            In COT, we practise all the skills that will be vital both in the
+                            workplace and in everyday life. The logical thinking, objectivity and decision-making you will
+                            develop are key in engineering jobs, as well as being transferrable skills for other careers.
                         </div>
                     </div>
                 </div>
@@ -197,13 +198,15 @@
                     <div class="card shadow-lg h-100">
                         <div class="card-header text-center">
                             <div class="icon">
-                                <i class="fas fa-4x fa-cubes"></i>
+                                <i class="fas fa-4x fa-globe"></i>
                             </div>
-                            <h4>Technology</h4>
+                            <h4>opportunities</h4>
                         </div>
                         <div class="card-body">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis repellat nostrum iste
-                            magni non id!
+                            Technologists are needed in every country in the world. They design and implement solutions to
+                            everyday problems such as access to water and electricity, safe transport and medicine — things
+                            that are needed everywhere. This means you will have opportunities to travel and work in other
+                            countries, enjoying all the experiences that come with it.
                         </div>
                     </div>
                 </div>
@@ -211,13 +214,15 @@
                     <div class="card shadow-lg h-100">
                         <div class="card-header text-center">
                             <div class="icon">
-                                <i class="fas fa-4x fa-cubes"></i>
+                                <i class="fab fa-4x fa-connectdevelop"></i>
                             </div>
-                            <h4>Technology</h4>
+                            <h4>development</h4>
                         </div>
                         <div class="card-body">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis repellat nostrum iste
-                            magni non id!
+                            COT trains engineers to contribute to the society in a unique way, by helping to invent and
+                            develop
+                            infrastructure that improves people's lives. From medical engineering to civil engineering, what
+                            you do at work will make an impact that you can be proud of.
                         </div>
                     </div>
                 </div>

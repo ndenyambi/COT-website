@@ -5,7 +5,7 @@
     <section class="my-5" id="b-tech">
         <div class="container">
             <div class="row">
-                <div class="col-lg-6 order-2 order-lg-1 mb-3">
+                <div class="col-lg-6 mb-3">
                     <div class="section-title">
                         <h4>description</h4>
                     </div>
@@ -15,7 +15,7 @@
                     <h4 class="degree">Qualification offered: <span>{{ $department->qualification }}</span></h4>
                     <hr>
                 </div>
-                <div class="col-lg-6 order-1 order-lg-2 mb-3">
+                <div class="col-lg-6 mb-3">
                     <img src="/storage/{{ $department->photo }}" alt="{{ $department->name }}" class="img-fluid h-100 w-100">
                 </div>
             </div>

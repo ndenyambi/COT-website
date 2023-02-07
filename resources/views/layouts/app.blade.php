@@ -21,9 +21,9 @@
     <!-- Alerts -->
     @include('components.alerts')
     <!-- Navbar -->
-    <section id="navbar">
+    <section id="navbar" class="fixed-top">
         <div class="container-lg">
-            <div class="header p-0 p-lg-3 shadow-lg" id="header">
+            <div class="header p-0 px-lg-3 pb-lg-1 pt-lg-2 shadow-lg" id="header">
                 <!-- Contact and social media -->
                 <div class="contact-social d-none d-lg-block" id="header-contact-social">
                     <div class="container-fluid">
