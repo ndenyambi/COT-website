@@ -1022,7 +1022,7 @@ body {
 .developers .card-img-top {
     height: 320px;
     object-fit: cover;
-    object-position: 100% 20%;
+    object-position: 100% 10%;
 }
 
 .developers .card {
